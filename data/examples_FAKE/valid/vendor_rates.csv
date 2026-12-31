@@ -1,0 +1,5 @@
+vendor_code,item_code,finish_code,rate_inr,unit,valid_from,valid_to
+FAKE-V-EXT,FAKE-DIE-01,FAKE-POW-BLK,245.50,kg,2026-01-01,2026-12-31
+FAKE-V-EXT,FAKE-DIE-02,FAKE-ANOD-CLR,210.00,kg,2026-01-01,
+FAKE-V-GSK,FAKE-GSK-01,,18.25,m,2026-01-01,
+FAKE-V-THB,FAKE-THB-01,,42.00,m,2026-01-01,

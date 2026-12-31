@@ -1,0 +1,4 @@
+vendor_code,item_code,finish_code,rate_inr,unit,valid_from,valid_to
+FAKE-V-MISSING,FAKE-DIE-01,FAKE-POW-BLK,245.50,kg,2026-01-01,
+FAKE-V-EXT,FAKE-ITEM-MISSING,FAKE-POW-BLK,210.00,kg,2026-01-01,
+FAKE-V-EXT,FAKE-DIE-01,FAKE-NO-SUCH-FINISH,-10.00,kg,2026-01-01,

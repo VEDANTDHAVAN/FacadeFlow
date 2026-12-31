@@ -1,0 +1,277 @@
+{
+  "fake": true,
+  "source_file": "messy/FK-PROJECT-E_MTO_v1.xlsx",
+  "companion_file": null,
+  "format": "xlsx",
+  "layout": "messy",
+  "sheet": "MTO Data",
+  "header_row": 4,
+  "row_basis": "sheet_row",
+  "columns": {
+    "item_code": "Item Code",
+    "description": "Description",
+    "qty": "Qty (Nos)",
+    "length": "Length",
+    "finish_code": "Colour"
+  },
+  "lines": [
+    {
+      "item_code": "FK-DIE-0O1",
+      "description": "FAKE typo in die code (Demo)",
+      "qty": 28,
+      "length_mm": 6000,
+      "raw_length": "6000",
+      "length_unit": "mm",
+      "finish_code": "FK-PC-WG-OAK",
+      "status": "needs_review",
+      "problem": "typo_item_code",
+      "row": 5,
+      "raw": {
+        "Item Code": "FK-DIE-0O1",
+        "Description": "FAKE typo in die code (Demo)",
+        "Qty (Nos)": "28",
+        "Length": "6000",
+        "Colour": "FK-PC-WG-OAK"
+      }
+    },
+    {
+      "item_code": "FK-DIE-027",
+      "description": "Semi-Unitised Transom 50x50 (Demo)",
+      "qty": 7,
+      "length_mm": 3000,
+      "raw_length": "3.0 m",
+      "length_unit": "m",
+      "finish_code": "FK-AN-BLK",
+      "status": "ok",
+      "problem": null,
+      "row": 6,
+      "raw": {
+        "Item Code": "FK-DIE-027",
+        "Description": "Semi-Unitised Transom 50x50 (Demo)",
+        "Qty (Nos)": "7",
+        "Length": "3.0 m",
+        "Colour": "FK-AN-BLK"
+      }
+    },
+    {
+      "item_code": "FK-DIE-009",
+      "description": "Curtain Wall Unitised Pressure Plate 94x157 (Demo)",
+      "qty": 9,
+      "length_mm": 2400,
+      "raw_length": "2.4 m",
+      "length_unit": "m",
+      "finish_code": "FK-AN-CLR",
+      "status": "ok",
+      "problem": null,
+      "row": 7,
+      "raw": {
+        "Item Code": "FK-DIE-009",
+        "Description": "Curtain Wall Unitised Pressure Plate 94x157 (Demo)",
+        "Qty (Nos)": "9",
+        "Length": "2.4 m",
+        "Colour": "FK-AN-CLR"
+      }
+    },
+    {
+      "item_code": "FK-THB-009",
+      "description": "PA66-GF25 Thermal Break 30 mm (Demo)",
+      "qty": 78,
+      "length_mm": 6500,
+      "raw_length": "6500",
+      "length_unit": "mm",
+      "finish_code": "",
+      "status": "ok",
+      "problem": null,
+      "row": 8,
+      "raw": {
+        "Item Code": "FK-THB-009",
+        "Description": "PA66-GF25 Thermal Break 30 mm (Demo)",
+        "Qty (Nos)": "78",
+        "Length": "6500",
+        "Colour": ""
+      }
+    },
+    {
+      "item_code": "FK-DIE-057",
+      "description": "Sliding Window Window Frame 156x113 (Demo)",
+      "qty": 12,
+      "length_mm": 3600,
+      "raw_length": "3.6 m",
+      "length_unit": "m",
+      "finish_code": "FK-PC-WG-OAK",
+      "status": "ok",
+      "problem": null,
+      "row": 10,
+      "raw": {
+        "Item Code": "FK-DIE-057",
+        "Description": "Sliding Window Window Frame 156x113 (Demo)",
+        "Qty (Nos)": "12",
+        "Length": "3.6 m",
+        "Colour": "FK-PC-WG-OAK"
+      }
+    },
+    {
+      "item_code": "FK-DIE-031",
+      "description": "Semi-Unitised Pressure Plate 107x59 (Demo)",
+      "qty": 30,
+      "length_mm": 2400,
+      "raw_length": "2400",
+      "length_unit": "mm",
+      "finish_code": "FK-PC-WG-OAK",
+      "status": "ok",
+      "problem": null,
+      "row": 11,
+      "raw": {
+        "Item Code": "FK-DIE-031",
+        "Description": "Semi-Unitised Pressure Plate 107x59 (Demo)",
+        "Qty (Nos)": "30",
+        "Length": "2400",
+        "Colour": "FK-PC-WG-OAK"
+      }
+    },
+    {
+      "item_code": "FK-DIE-051",
+      "description": "Sliding Window Pressure Plate 113x90 (Demo)",
+      "qty": 81,
+      "length_mm": 2400,
+      "raw_length": "2400",
+      "length_unit": "mm",
+      "finish_code": "FK-PC-WG-OAK",
+      "status": "ok",
+      "problem": null,
+      "row": 13,
+      "raw": {
+        "Item Code": "FK-DIE-051",
+        "Description": "Sliding Window Pressure Plate 113x90 (Demo)",
+        "Qty (Nos)": "81",
+        "Length": "2400",
+        "Colour": "FK-PC-WG-OAK"
+      }
+    },
+    {
+      "item_code": "FK-DIE-047",
+      "description": "Sliding Window Transom 58x146 (Demo)",
+      "qty": 78,
+      "length_mm": 6000,
+      "raw_length": "6000",
+      "length_unit": "mm",
+      "finish_code": "FK-PC-7035",
+      "status": "ok",
+      "problem": null,
+      "row": 14,
+      "raw": {
+        "Item Code": "FK-DIE-047",
+        "Description": "Sliding Window Transom 58x146 (Demo)",
+        "Qty (Nos)": "78",
+        "Length": "6000",
+        "Colour": "FK-PC-7035"
+      }
+    },
+    {
+      "item_code": "FK-DIE-025",
+      "description": "Semi-Unitised Transom 178x45 (Demo)",
+      "qty": 4,
+      "length_mm": 2100,
+      "raw_length": "2.1 m",
+      "length_unit": "m",
+      "finish_code": "FK-AN-CHM",
+      "status": "ok",
+      "problem": null,
+      "row": 16,
+      "raw": {
+        "Item Code": "FK-DIE-025",
+        "Description": "Semi-Unitised Transom 178x45 (Demo)",
+        "Qty (Nos)": "4",
+        "Length": "2.1 m",
+        "Colour": "FK-AN-CHM"
+      }
+    },
+    {
+      "item_code": "FK-GSK-017",
+      "description": "EPDM Wedge Gasket 4 mm (Demo)",
+      "qty": 21,
+      "length_mm": 6000,
+      "raw_length": "6000",
+      "length_unit": "mm",
+      "finish_code": "",
+      "status": "ok",
+      "problem": null,
+      "row": 17,
+      "raw": {
+        "Item Code": "FK-GSK-017",
+        "Description": "EPDM Wedge Gasket 4 mm (Demo)",
+        "Qty (Nos)": "21",
+        "Length": "6000",
+        "Colour": ""
+      }
+    },
+    {
+      "item_code": "FK-DIE-058",
+      "description": "Sliding Window Window Frame 129x87 (Demo)",
+      "qty": 66,
+      "length_mm": 6500,
+      "raw_length": "6500",
+      "length_unit": "mm",
+      "finish_code": "FK-PC-WG-WAL",
+      "status": "ok",
+      "problem": null,
+      "row": 18,
+      "raw": {
+        "Item Code": "FK-DIE-058",
+        "Description": "Sliding Window Window Frame 129x87 (Demo)",
+        "Qty (Nos)": "66",
+        "Length": "6500",
+        "Colour": "FK-PC-WG-WAL"
+      }
+    },
+    {
+      "item_code": "FK-DIE-043",
+      "description": "Sliding Window Mullion 169x109 (Demo)",
+      "qty": 2,
+      "length_mm": 6500,
+      "raw_length": "6500",
+      "length_unit": "mm",
+      "finish_code": "FK-PC-3005",
+      "status": "ok",
+      "problem": null,
+      "row": 19,
+      "raw": {
+        "Item Code": "FK-DIE-043",
+        "Description": "Sliding Window Mullion 169x109 (Demo)",
+        "Qty (Nos)": "2",
+        "Length": "6500",
+        "Colour": "FK-PC-3005"
+      }
+    },
+    {
+      "item_code": "FK-GSK-021",
+      "description": "EPDM Compression Gasket 8 mm (Demo)",
+      "qty": 68,
+      "length_mm": 6000,
+      "raw_length": "6000",
+      "length_unit": "mm",
+      "finish_code": "",
+      "status": "ok",
+      "problem": null,
+      "row": 21,
+      "raw": {
+        "Item Code": "FK-GSK-021",
+        "Description": "EPDM Compression Gasket 8 mm (Demo)",
+        "Qty (Nos)": "68",
+        "Length": "6000",
+        "Colour": ""
+      }
+    }
+  ],
+  "problems": [
+    {
+      "row": 5,
+      "type": "typo_item_code",
+      "field": "item_code",
+      "value": "FK-DIE-0O1",
+      "suggestion": "FK-DIE-051"
+    }
+  ],
+  "total_lines": 13,
+  "problem_count": 1
+}

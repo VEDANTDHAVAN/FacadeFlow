@@ -1,0 +1,3 @@
+po_no,date,fabricator,project_ref,item_code,finish_code,qty,length_mm,rate_inr,gst_pct
+FAKE-CPO-001,2026-03-01,FAKE Fabricator,FAKE-PROJ-A,FAKE-ITEM-MISSING,FAKE-POW-BLK,20,6000,320.00,18
+FAKE-CPO-001,2026-03-01,FAKE Fabricator,FAKE-PROJ-A,FAKE-DIE-01,FAKE-NO-SUCH-FINISH,0,6000,320.00,125

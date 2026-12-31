@@ -1,0 +1,2 @@
+po_no,date,vendor,project_ref,item_code,finish_code,qty,length_mm,rate_inr,gst_pct
+FAKE-VPO-001,2026-03-02,FAKE-V-MISSING,FAKE-PROJ-A,FAKE-DIE-01,FAKE-POW-BLK,20,6000,245.50,18

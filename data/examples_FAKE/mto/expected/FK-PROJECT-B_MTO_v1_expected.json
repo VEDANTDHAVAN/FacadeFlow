@@ -1,0 +1,269 @@
+{
+  "fake": true,
+  "source_file": "clean/FK-PROJECT-B_MTO_v1.xlsx",
+  "companion_file": null,
+  "format": "xlsx",
+  "layout": "clean",
+  "sheet": "MTO",
+  "header_row": 1,
+  "row_basis": "sheet_row",
+  "columns": {
+    "item_code": "Die #",
+    "qty": "Nos",
+    "length": "Length (mm)",
+    "finish_code": "Colour",
+    "section_no": "Section No"
+  },
+  "lines": [
+    {
+      "item_code": "FK-GSK-001",
+      "description": "EPDM Glazing Gasket 12 mm (Demo)",
+      "qty": 22,
+      "length_mm": 6000,
+      "raw_length": "6000",
+      "length_unit": "mm",
+      "finish_code": "",
+      "status": "ok",
+      "problem": null,
+      "row": 2,
+      "raw": {
+        "Die #": "FK-GSK-001",
+        "Nos": "22",
+        "Length (mm)": "6000",
+        "Colour": "",
+        "Section No": "S-02"
+      }
+    },
+    {
+      "item_code": "FK-DIE-009",
+      "description": "Curtain Wall Unitised Pressure Plate 94x157 (Demo)",
+      "qty": 39,
+      "length_mm": 6500,
+      "raw_length": "6500",
+      "length_unit": "mm",
+      "finish_code": "FK-PC-WG-WAL",
+      "status": "ok",
+      "problem": null,
+      "row": 3,
+      "raw": {
+        "Die #": "FK-DIE-009",
+        "Nos": "39",
+        "Length (mm)": "6500",
+        "Colour": "FK-PC-WG-WAL",
+        "Section No": "S-03"
+      }
+    },
+    {
+      "item_code": "FK-THB-003",
+      "description": "PA66-GF25 Thermal Break 18 mm (Demo)",
+      "qty": 88,
+      "length_mm": 6000,
+      "raw_length": "6000",
+      "length_unit": "mm",
+      "finish_code": "",
+      "status": "ok",
+      "problem": null,
+      "row": 4,
+      "raw": {
+        "Die #": "FK-THB-003",
+        "Nos": "88",
+        "Length (mm)": "6000",
+        "Colour": "",
+        "Section No": "S-04"
+      }
+    },
+    {
+      "item_code": "FK-GSK-024",
+      "description": "EPDM Compression Gasket 8 mm (Demo)",
+      "qty": 3,
+      "length_mm": 3000,
+      "raw_length": "3000",
+      "length_unit": "mm",
+      "finish_code": "",
+      "status": "ok",
+      "problem": null,
+      "row": 5,
+      "raw": {
+        "Die #": "FK-GSK-024",
+        "Nos": "3",
+        "Length (mm)": "3000",
+        "Colour": "",
+        "Section No": "S-05"
+      }
+    },
+    {
+      "item_code": "FK-DIE-036",
+      "description": "Semi-Unitised Window Frame 103x56 (Demo)",
+      "qty": 7,
+      "length_mm": 2100,
+      "raw_length": "2100",
+      "length_unit": "mm",
+      "finish_code": "FK-AN-BLK",
+      "status": "ok",
+      "problem": null,
+      "row": 6,
+      "raw": {
+        "Die #": "FK-DIE-036",
+        "Nos": "7",
+        "Length (mm)": "2100",
+        "Colour": "FK-AN-BLK",
+        "Section No": "S-06"
+      }
+    },
+    {
+      "item_code": "FK-DIE-039",
+      "description": "Semi-Unitised Window Frame 142x114 (Demo)",
+      "qty": 72,
+      "length_mm": 6500,
+      "raw_length": "6500",
+      "length_unit": "mm",
+      "finish_code": "FK-PC-7016",
+      "status": "ok",
+      "problem": null,
+      "row": 7,
+      "raw": {
+        "Die #": "FK-DIE-039",
+        "Nos": "72",
+        "Length (mm)": "6500",
+        "Colour": "FK-PC-7016",
+        "Section No": "S-07"
+      }
+    },
+    {
+      "item_code": "FK-THB-005",
+      "description": "PA66-GF25 Thermal Break 22 mm (Demo)",
+      "qty": 46,
+      "length_mm": 3000,
+      "raw_length": "3000",
+      "length_unit": "mm",
+      "finish_code": "",
+      "status": "ok",
+      "problem": null,
+      "row": 8,
+      "raw": {
+        "Die #": "FK-THB-005",
+        "Nos": "46",
+        "Length (mm)": "3000",
+        "Colour": "",
+        "Section No": "S-08"
+      }
+    },
+    {
+      "item_code": "FK-DIE-058",
+      "description": "Sliding Window Window Frame 129x87 (Demo)",
+      "qty": 25,
+      "length_mm": 2400,
+      "raw_length": "2400",
+      "length_unit": "mm",
+      "finish_code": "FK-PC-WG-WAL",
+      "status": "ok",
+      "problem": null,
+      "row": 9,
+      "raw": {
+        "Die #": "FK-DIE-058",
+        "Nos": "25",
+        "Length (mm)": "2400",
+        "Colour": "FK-PC-WG-WAL",
+        "Section No": "S-09"
+      }
+    },
+    {
+      "item_code": "FK-DIE-054",
+      "description": "Sliding Window Cover Cap 139x137 (Demo)",
+      "qty": 16,
+      "length_mm": 3000,
+      "raw_length": "3000",
+      "length_unit": "mm",
+      "finish_code": "FK-PC-7035",
+      "status": "ok",
+      "problem": null,
+      "row": 10,
+      "raw": {
+        "Die #": "FK-DIE-054",
+        "Nos": "16",
+        "Length (mm)": "3000",
+        "Colour": "FK-PC-7035",
+        "Section No": "S-10"
+      }
+    },
+    {
+      "item_code": "FK-DIE-052",
+      "description": "Sliding Window Cover Cap 79x84 (Demo)",
+      "qty": 61,
+      "length_mm": 6500,
+      "raw_length": "6500",
+      "length_unit": "mm",
+      "finish_code": "FK-PC-3005",
+      "status": "ok",
+      "problem": null,
+      "row": 11,
+      "raw": {
+        "Die #": "FK-DIE-052",
+        "Nos": "61",
+        "Length (mm)": "6500",
+        "Colour": "FK-PC-3005",
+        "Section No": "S-11"
+      }
+    },
+    {
+      "item_code": "FK-DIE-005",
+      "description": "Curtain Wall Unitised Transom 60x105 (Demo)",
+      "qty": 34,
+      "length_mm": 2100,
+      "raw_length": "2100",
+      "length_unit": "mm",
+      "finish_code": "FK-PC-7016",
+      "status": "ok",
+      "problem": null,
+      "row": 12,
+      "raw": {
+        "Die #": "FK-DIE-005",
+        "Nos": "34",
+        "Length (mm)": "2100",
+        "Colour": "FK-PC-7016",
+        "Section No": "S-12"
+      }
+    },
+    {
+      "item_code": "FK-DIE-047",
+      "description": "Sliding Window Transom 58x146 (Demo)",
+      "qty": 47,
+      "length_mm": 4200,
+      "raw_length": "4200",
+      "length_unit": "mm",
+      "finish_code": "FK-PC-WG-WAL",
+      "status": "ok",
+      "problem": null,
+      "row": 13,
+      "raw": {
+        "Die #": "FK-DIE-047",
+        "Nos": "47",
+        "Length (mm)": "4200",
+        "Colour": "FK-PC-WG-WAL",
+        "Section No": "S-13"
+      }
+    },
+    {
+      "item_code": "FK-DIE-042",
+      "description": "Sliding Window Mullion 40x80 (Demo)",
+      "qty": 38,
+      "length_mm": 2100,
+      "raw_length": "2100",
+      "length_unit": "mm",
+      "finish_code": "FK-PC-3005",
+      "status": "ok",
+      "problem": null,
+      "row": 14,
+      "raw": {
+        "Die #": "FK-DIE-042",
+        "Nos": "38",
+        "Length (mm)": "2100",
+        "Colour": "FK-PC-3005",
+        "Section No": "S-14"
+      }
+    }
+  ],
+  "problems": [],
+  "total_lines": 13,
+  "problem_count": 0
+}

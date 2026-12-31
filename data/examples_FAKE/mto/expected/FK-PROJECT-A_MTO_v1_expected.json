@@ -1,0 +1,269 @@
+{
+  "fake": true,
+  "source_file": "clean/FK-PROJECT-A_MTO_v1.xlsx",
+  "companion_file": null,
+  "format": "xlsx",
+  "layout": "clean",
+  "sheet": "MTO",
+  "header_row": 1,
+  "row_basis": "sheet_row",
+  "columns": {
+    "item_code": "Item",
+    "description": "Description",
+    "qty": "Qty",
+    "length": "Length (mm)",
+    "finish_code": "Colour"
+  },
+  "lines": [
+    {
+      "item_code": "FK-DIE-019",
+      "description": "Curtain Wall Unitised Window Frame 94x63 (Demo)",
+      "qty": 67,
+      "length_mm": 4200,
+      "raw_length": "4200",
+      "length_unit": "mm",
+      "finish_code": "FK-PC-3005",
+      "status": "ok",
+      "problem": null,
+      "row": 2,
+      "raw": {
+        "Item": "FK-DIE-019",
+        "Description": "Curtain Wall Unitised Window Frame 94x63 (Demo)",
+        "Qty": "67",
+        "Length (mm)": "4200",
+        "Colour": "FK-PC-3005"
+      }
+    },
+    {
+      "item_code": "FK-DIE-007",
+      "description": "Curtain Wall Unitised Transom 58x73 (Demo)",
+      "qty": 70,
+      "length_mm": 6500,
+      "raw_length": "6500",
+      "length_unit": "mm",
+      "finish_code": "FK-AN-CLR",
+      "status": "ok",
+      "problem": null,
+      "row": 3,
+      "raw": {
+        "Item": "FK-DIE-007",
+        "Description": "Curtain Wall Unitised Transom 58x73 (Demo)",
+        "Qty": "70",
+        "Length (mm)": "6500",
+        "Colour": "FK-AN-CLR"
+      }
+    },
+    {
+      "item_code": "FK-DIE-005",
+      "description": "Curtain Wall Unitised Transom 60x105 (Demo)",
+      "qty": 89,
+      "length_mm": 3000,
+      "raw_length": "3000",
+      "length_unit": "mm",
+      "finish_code": "FK-AN-CHM",
+      "status": "ok",
+      "problem": null,
+      "row": 4,
+      "raw": {
+        "Item": "FK-DIE-005",
+        "Description": "Curtain Wall Unitised Transom 60x105 (Demo)",
+        "Qty": "89",
+        "Length (mm)": "3000",
+        "Colour": "FK-AN-CHM"
+      }
+    },
+    {
+      "item_code": "FK-DIE-007",
+      "description": "Curtain Wall Unitised Transom 58x73 (Demo)",
+      "qty": 57,
+      "length_mm": 6500,
+      "raw_length": "6500",
+      "length_unit": "mm",
+      "finish_code": "FK-AN-CLR",
+      "status": "ok",
+      "problem": null,
+      "row": 5,
+      "raw": {
+        "Item": "FK-DIE-007",
+        "Description": "Curtain Wall Unitised Transom 58x73 (Demo)",
+        "Qty": "57",
+        "Length (mm)": "6500",
+        "Colour": "FK-AN-CLR"
+      }
+    },
+    {
+      "item_code": "FK-DIE-005",
+      "description": "Curtain Wall Unitised Transom 60x105 (Demo)",
+      "qty": 5,
+      "length_mm": 2400,
+      "raw_length": "2400",
+      "length_unit": "mm",
+      "finish_code": "FK-PC-7035",
+      "status": "ok",
+      "problem": null,
+      "row": 6,
+      "raw": {
+        "Item": "FK-DIE-005",
+        "Description": "Curtain Wall Unitised Transom 60x105 (Demo)",
+        "Qty": "5",
+        "Length (mm)": "2400",
+        "Colour": "FK-PC-7035"
+      }
+    },
+    {
+      "item_code": "FK-DIE-022",
+      "description": "Semi-Unitised Mullion 103x49 (Demo)",
+      "qty": 11,
+      "length_mm": 2100,
+      "raw_length": "2100",
+      "length_unit": "mm",
+      "finish_code": "FK-AN-BLK",
+      "status": "ok",
+      "problem": null,
+      "row": 7,
+      "raw": {
+        "Item": "FK-DIE-022",
+        "Description": "Semi-Unitised Mullion 103x49 (Demo)",
+        "Qty": "11",
+        "Length (mm)": "2100",
+        "Colour": "FK-AN-BLK"
+      }
+    },
+    {
+      "item_code": "FK-DIE-051",
+      "description": "Sliding Window Pressure Plate 113x90 (Demo)",
+      "qty": 11,
+      "length_mm": 6500,
+      "raw_length": "6500",
+      "length_unit": "mm",
+      "finish_code": "FK-PC-8017",
+      "status": "ok",
+      "problem": null,
+      "row": 8,
+      "raw": {
+        "Item": "FK-DIE-051",
+        "Description": "Sliding Window Pressure Plate 113x90 (Demo)",
+        "Qty": "11",
+        "Length (mm)": "6500",
+        "Colour": "FK-PC-8017"
+      }
+    },
+    {
+      "item_code": "FK-DIE-015",
+      "description": "Curtain Wall Unitised Cover Cap 60x51 (Demo)",
+      "qty": 51,
+      "length_mm": 4800,
+      "raw_length": "4800",
+      "length_unit": "mm",
+      "finish_code": "FK-PC-7016",
+      "status": "ok",
+      "problem": null,
+      "row": 9,
+      "raw": {
+        "Item": "FK-DIE-015",
+        "Description": "Curtain Wall Unitised Cover Cap 60x51 (Demo)",
+        "Qty": "51",
+        "Length (mm)": "4800",
+        "Colour": "FK-PC-7016"
+      }
+    },
+    {
+      "item_code": "FK-DIE-026",
+      "description": "Semi-Unitised Transom 87x47 (Demo)",
+      "qty": 4,
+      "length_mm": 4200,
+      "raw_length": "4200",
+      "length_unit": "mm",
+      "finish_code": "FK-PC-WG-WAL",
+      "status": "ok",
+      "problem": null,
+      "row": 10,
+      "raw": {
+        "Item": "FK-DIE-026",
+        "Description": "Semi-Unitised Transom 87x47 (Demo)",
+        "Qty": "4",
+        "Length (mm)": "4200",
+        "Colour": "FK-PC-WG-WAL"
+      }
+    },
+    {
+      "item_code": "FK-DIE-008",
+      "description": "Curtain Wall Unitised Transom 123x44 (Demo)",
+      "qty": 76,
+      "length_mm": 2100,
+      "raw_length": "2100",
+      "length_unit": "mm",
+      "finish_code": "FK-PC-8017",
+      "status": "ok",
+      "problem": null,
+      "row": 11,
+      "raw": {
+        "Item": "FK-DIE-008",
+        "Description": "Curtain Wall Unitised Transom 123x44 (Demo)",
+        "Qty": "76",
+        "Length (mm)": "2100",
+        "Colour": "FK-PC-8017"
+      }
+    },
+    {
+      "item_code": "FK-DIE-055",
+      "description": "Sliding Window Cover Cap 126x133 (Demo)",
+      "qty": 66,
+      "length_mm": 4200,
+      "raw_length": "4200",
+      "length_unit": "mm",
+      "finish_code": "FK-AN-CLR",
+      "status": "ok",
+      "problem": null,
+      "row": 12,
+      "raw": {
+        "Item": "FK-DIE-055",
+        "Description": "Sliding Window Cover Cap 126x133 (Demo)",
+        "Qty": "66",
+        "Length (mm)": "4200",
+        "Colour": "FK-AN-CLR"
+      }
+    },
+    {
+      "item_code": "FK-DIE-051",
+      "description": "Sliding Window Pressure Plate 113x90 (Demo)",
+      "qty": 79,
+      "length_mm": 3600,
+      "raw_length": "3600",
+      "length_unit": "mm",
+      "finish_code": "FK-PC-WG-OAK",
+      "status": "ok",
+      "problem": null,
+      "row": 13,
+      "raw": {
+        "Item": "FK-DIE-051",
+        "Description": "Sliding Window Pressure Plate 113x90 (Demo)",
+        "Qty": "79",
+        "Length (mm)": "3600",
+        "Colour": "FK-PC-WG-OAK"
+      }
+    },
+    {
+      "item_code": "FK-DIE-049",
+      "description": "Sliding Window Pressure Plate 156x64 (Demo)",
+      "qty": 52,
+      "length_mm": 4800,
+      "raw_length": "4800",
+      "length_unit": "mm",
+      "finish_code": "FK-PC-WG-WAL",
+      "status": "ok",
+      "problem": null,
+      "row": 14,
+      "raw": {
+        "Item": "FK-DIE-049",
+        "Description": "Sliding Window Pressure Plate 156x64 (Demo)",
+        "Qty": "52",
+        "Length (mm)": "4800",
+        "Colour": "FK-PC-WG-WAL"
+      }
+    }
+  ],
+  "problems": [],
+  "total_lines": 13,
+  "problem_count": 0
+}

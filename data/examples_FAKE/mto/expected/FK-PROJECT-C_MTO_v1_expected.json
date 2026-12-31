@@ -1,0 +1,283 @@
+{
+  "fake": true,
+  "source_file": "clean/FK-PROJECT-C_MTO_v1.xlsx",
+  "companion_file": null,
+  "format": "xlsx",
+  "layout": "clean",
+  "sheet": "MTO",
+  "header_row": 1,
+  "row_basis": "sheet_row",
+  "columns": {
+    "item_code": "Item Code",
+    "description": "Description",
+    "qty": "Quantity",
+    "length": "Length (mm)",
+    "finish_code": "Finish",
+    "remarks": "Remarks"
+  },
+  "lines": [
+    {
+      "item_code": "FK-DIE-058",
+      "description": "Sliding Window Window Frame 129x87 (Demo)",
+      "qty": 64,
+      "length_mm": 4200,
+      "raw_length": "4200",
+      "length_unit": "mm",
+      "finish_code": "FK-PC-WG-WAL",
+      "status": "ok",
+      "problem": null,
+      "row": 2,
+      "raw": {
+        "Item Code": "FK-DIE-058",
+        "Description": "Sliding Window Window Frame 129x87 (Demo)",
+        "Quantity": "64",
+        "Length (mm)": "4200",
+        "Finish": "FK-PC-WG-WAL",
+        "Remarks": "FAKE demo data - not for procurement"
+      }
+    },
+    {
+      "item_code": "FK-DIE-040",
+      "description": "Semi-Unitised Window Frame 106x75 (Demo)",
+      "qty": 90,
+      "length_mm": 3600,
+      "raw_length": "3600",
+      "length_unit": "mm",
+      "finish_code": "FK-PC-9005",
+      "status": "ok",
+      "problem": null,
+      "row": 3,
+      "raw": {
+        "Item Code": "FK-DIE-040",
+        "Description": "Semi-Unitised Window Frame 106x75 (Demo)",
+        "Quantity": "90",
+        "Length (mm)": "3600",
+        "Finish": "FK-PC-9005",
+        "Remarks": "FAKE demo data - not for procurement"
+      }
+    },
+    {
+      "item_code": "FK-DIE-037",
+      "description": "Semi-Unitised Window Frame 145x36 (Demo)",
+      "qty": 56,
+      "length_mm": 4200,
+      "raw_length": "4200",
+      "length_unit": "mm",
+      "finish_code": "FK-PC-WG-OAK",
+      "status": "ok",
+      "problem": null,
+      "row": 4,
+      "raw": {
+        "Item Code": "FK-DIE-037",
+        "Description": "Semi-Unitised Window Frame 145x36 (Demo)",
+        "Quantity": "56",
+        "Length (mm)": "4200",
+        "Finish": "FK-PC-WG-OAK",
+        "Remarks": "FAKE demo data - not for procurement"
+      }
+    },
+    {
+      "item_code": "FK-DIE-021",
+      "description": "Semi-Unitised Mullion 103x79 (Demo)",
+      "qty": 84,
+      "length_mm": 3000,
+      "raw_length": "3000",
+      "length_unit": "mm",
+      "finish_code": "FK-AN-BLK",
+      "status": "ok",
+      "problem": null,
+      "row": 5,
+      "raw": {
+        "Item Code": "FK-DIE-021",
+        "Description": "Semi-Unitised Mullion 103x79 (Demo)",
+        "Quantity": "84",
+        "Length (mm)": "3000",
+        "Finish": "FK-AN-BLK",
+        "Remarks": "FAKE demo data - not for procurement"
+      }
+    },
+    {
+      "item_code": "FK-DIE-054",
+      "description": "Sliding Window Cover Cap 139x137 (Demo)",
+      "qty": 88,
+      "length_mm": 2400,
+      "raw_length": "2400",
+      "length_unit": "mm",
+      "finish_code": "FK-PC-7035",
+      "status": "ok",
+      "problem": null,
+      "row": 6,
+      "raw": {
+        "Item Code": "FK-DIE-054",
+        "Description": "Sliding Window Cover Cap 139x137 (Demo)",
+        "Quantity": "88",
+        "Length (mm)": "2400",
+        "Finish": "FK-PC-7035",
+        "Remarks": "FAKE demo data - not for procurement"
+      }
+    },
+    {
+      "item_code": "FK-DIE-057",
+      "description": "Sliding Window Window Frame 156x113 (Demo)",
+      "qty": 59,
+      "length_mm": 6000,
+      "raw_length": "6000",
+      "length_unit": "mm",
+      "finish_code": "FK-PC-6005",
+      "status": "ok",
+      "problem": null,
+      "row": 7,
+      "raw": {
+        "Item Code": "FK-DIE-057",
+        "Description": "Sliding Window Window Frame 156x113 (Demo)",
+        "Quantity": "59",
+        "Length (mm)": "6000",
+        "Finish": "FK-PC-6005",
+        "Remarks": "FAKE demo data - not for procurement"
+      }
+    },
+    {
+      "item_code": "FK-DIE-020",
+      "description": "Curtain Wall Unitised Window Frame 148x135 (Demo)",
+      "qty": 15,
+      "length_mm": 6500,
+      "raw_length": "6500",
+      "length_unit": "mm",
+      "finish_code": "FK-PC-WG-WAL",
+      "status": "ok",
+      "problem": null,
+      "row": 8,
+      "raw": {
+        "Item Code": "FK-DIE-020",
+        "Description": "Curtain Wall Unitised Window Frame 148x135 (Demo)",
+        "Quantity": "15",
+        "Length (mm)": "6500",
+        "Finish": "FK-PC-WG-WAL",
+        "Remarks": "FAKE demo data - not for procurement"
+      }
+    },
+    {
+      "item_code": "FK-DIE-039",
+      "description": "Semi-Unitised Window Frame 142x114 (Demo)",
+      "qty": 19,
+      "length_mm": 3600,
+      "raw_length": "3600",
+      "length_unit": "mm",
+      "finish_code": "FK-PC-6005",
+      "status": "ok",
+      "problem": null,
+      "row": 9,
+      "raw": {
+        "Item Code": "FK-DIE-039",
+        "Description": "Semi-Unitised Window Frame 142x114 (Demo)",
+        "Quantity": "19",
+        "Length (mm)": "3600",
+        "Finish": "FK-PC-6005",
+        "Remarks": "FAKE demo data - not for procurement"
+      }
+    },
+    {
+      "item_code": "FK-GSK-007",
+      "description": "EPDM Glazing Gasket 10 mm (Demo)",
+      "qty": 82,
+      "length_mm": 3000,
+      "raw_length": "3000",
+      "length_unit": "mm",
+      "finish_code": "",
+      "status": "ok",
+      "problem": null,
+      "row": 10,
+      "raw": {
+        "Item Code": "FK-GSK-007",
+        "Description": "EPDM Glazing Gasket 10 mm (Demo)",
+        "Quantity": "82",
+        "Length (mm)": "3000",
+        "Finish": "",
+        "Remarks": "FAKE demo data - not for procurement"
+      }
+    },
+    {
+      "item_code": "FK-DIE-005",
+      "description": "Curtain Wall Unitised Transom 60x105 (Demo)",
+      "qty": 82,
+      "length_mm": 6500,
+      "raw_length": "6500",
+      "length_unit": "mm",
+      "finish_code": "FK-AN-CHM",
+      "status": "ok",
+      "problem": null,
+      "row": 11,
+      "raw": {
+        "Item Code": "FK-DIE-005",
+        "Description": "Curtain Wall Unitised Transom 60x105 (Demo)",
+        "Quantity": "82",
+        "Length (mm)": "6500",
+        "Finish": "FK-AN-CHM",
+        "Remarks": "FAKE demo data - not for procurement"
+      }
+    },
+    {
+      "item_code": "FK-DIE-038",
+      "description": "Semi-Unitised Window Frame 137x39 (Demo)",
+      "qty": 6,
+      "length_mm": 3000,
+      "raw_length": "3000",
+      "length_unit": "mm",
+      "finish_code": "FK-PC-WG-OAK",
+      "status": "ok",
+      "problem": null,
+      "row": 12,
+      "raw": {
+        "Item Code": "FK-DIE-038",
+        "Description": "Semi-Unitised Window Frame 137x39 (Demo)",
+        "Quantity": "6",
+        "Length (mm)": "3000",
+        "Finish": "FK-PC-WG-OAK",
+        "Remarks": "FAKE demo data - not for procurement"
+      }
+    },
+    {
+      "item_code": "FK-DIE-035",
+      "description": "Semi-Unitised Cover Cap 150x62 (Demo)",
+      "qty": 48,
+      "length_mm": 2400,
+      "raw_length": "2400",
+      "length_unit": "mm",
+      "finish_code": "FK-PC-6005",
+      "status": "ok",
+      "problem": null,
+      "row": 13,
+      "raw": {
+        "Item Code": "FK-DIE-035",
+        "Description": "Semi-Unitised Cover Cap 150x62 (Demo)",
+        "Quantity": "48",
+        "Length (mm)": "2400",
+        "Finish": "FK-PC-6005",
+        "Remarks": "FAKE demo data - not for procurement"
+      }
+    },
+    {
+      "item_code": "FK-DIE-058",
+      "description": "Sliding Window Window Frame 129x87 (Demo)",
+      "qty": 61,
+      "length_mm": 2400,
+      "raw_length": "2400",
+      "length_unit": "mm",
+      "finish_code": "FK-PC-WG-WAL",
+      "status": "ok",
+      "problem": null,
+      "row": 14,
+      "raw": {
+        "Item Code": "FK-DIE-058",
+        "Description": "Sliding Window Window Frame 129x87 (Demo)",
+        "Quantity": "61",
+        "Length (mm)": "2400",
+        "Finish": "FK-PC-WG-WAL",
+        "Remarks": "FAKE demo data - not for procurement"
+      }
+    }
+  ],
+  "problems": [],
+  "total_lines": 13,
+  "problem_count": 0
+}

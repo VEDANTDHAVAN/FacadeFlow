@@ -1,0 +1,4 @@
+finish_code,type,ral_or_spec,gloss,notes
+FAKE-POW-BLK,powder,RAL9005,matte,FAKE example finish
+FAKE-POW-BLK,anodised,AA15,satin,FAKE duplicate code
+FAKE-BAD-TYPE,chrome,RAL9005,gloss,FAKE invalid type

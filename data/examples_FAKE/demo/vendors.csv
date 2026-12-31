@@ -1,0 +1,9 @@
+vendor_code,name,gstin,category,city,contact_name,phone,email,payment_terms,lead_time_days
+FK-V-EXT-1,Deccan Extrusions (Demo),27FKAAA0000A1Z5,extrusion,Pune,Demo Contact 1,90000 00101,sales.ext1@example.com,30 days,14
+FK-V-EXT-2,Sahyadri Aluminium (Demo),27FKAAA0001A1Z5,extrusion,Nashik,Demo Contact 2,90000 00102,sales.ext2@example.com,45 days,18
+FK-V-POW-1,Chroma Powder Coats (Demo),24FKAAA0002A1Z5,powder_coating,Ahmedabad,Demo Contact 3,90000 00201,orders.pow1@example.com,30 days,10
+FK-V-POW-2,Glossline Coating (Demo),33FKAAA0003A1Z5,powder_coating,Coimbatore,Demo Contact 4,90000 00202,orders.pow2@example.com,45 days,12
+FK-V-GSK-1,SealPro Gaskets (Demo),24FKAAA0004A1Z5,gasket,Rajkot,Demo Contact 5,90000 00301,sales.gsk1@example.com,15 days,7
+FK-V-GSK-2,RubberEdge Systems (Demo),33FKAAA0005A1Z5,gasket,Chennai,Demo Contact 6,90000 00302,sales.gsk2@example.com,30 days,9
+FK-V-THB-1,ThermaLine Strips (Demo),36FKAAA0006A1Z5,thermal_break,Hyderabad,Demo Contact 7,90000 00401,sales.thb1@example.com,30 days,21
+FK-V-THB-2,PolyBridge Components (Demo),24FKAAA0007A1Z5,thermal_break,Surat,Demo Contact 8,90000 00402,sales.thb2@example.com,45 days,35

@@ -1,0 +1,277 @@
+{
+  "fake": true,
+  "source_file": "messy/FK-PROJECT-D_MTO_v1.xlsx",
+  "companion_file": null,
+  "format": "xlsx",
+  "layout": "messy",
+  "sheet": "MTO",
+  "header_row": 5,
+  "row_basis": "sheet_row",
+  "columns": {
+    "item_code": "Item",
+    "description": "Description",
+    "qty": "Qty",
+    "length": "Length",
+    "finish_code": "Finish"
+  },
+  "lines": [
+    {
+      "item_code": "FK-DIE-999",
+      "description": "FAKE unknown item (Demo)",
+      "qty": 66,
+      "length_mm": 4200,
+      "raw_length": "4.2 m",
+      "length_unit": "m",
+      "finish_code": "FK-PC-9010",
+      "status": "needs_review",
+      "problem": "unknown_item_code",
+      "row": 6,
+      "raw": {
+        "Item": "FK-DIE-999",
+        "Description": "FAKE unknown item (Demo)",
+        "Qty": "66",
+        "Length": "4.2 m",
+        "Finish": "FK-PC-9010"
+      }
+    },
+    {
+      "item_code": "FK-DIE-052",
+      "description": "Sliding Window Cover Cap 79x84 (Demo)",
+      "qty": 19,
+      "length_mm": 6500,
+      "raw_length": "6500",
+      "length_unit": "mm",
+      "finish_code": "FK-PC-3005",
+      "status": "ok",
+      "problem": null,
+      "row": 7,
+      "raw": {
+        "Item": "FK-DIE-052",
+        "Description": "Sliding Window Cover Cap 79x84 (Demo)",
+        "Qty": "19",
+        "Length": "6500",
+        "Finish": "FK-PC-3005"
+      }
+    },
+    {
+      "item_code": "FK-DIE-037",
+      "description": "Semi-Unitised Window Frame 145x36 (Demo)",
+      "qty": 47,
+      "length_mm": 6000,
+      "raw_length": "6.0 m",
+      "length_unit": "m",
+      "finish_code": "FK-PC-8017",
+      "status": "ok",
+      "problem": null,
+      "row": 8,
+      "raw": {
+        "Item": "FK-DIE-037",
+        "Description": "Semi-Unitised Window Frame 145x36 (Demo)",
+        "Qty": "47",
+        "Length": "6.0 m",
+        "Finish": "FK-PC-8017"
+      }
+    },
+    {
+      "item_code": "FK-GSK-008",
+      "description": "EPDM Wedge Gasket 6 mm (Demo)",
+      "qty": 35,
+      "length_mm": 1000,
+      "raw_length": "1000",
+      "length_unit": "mm",
+      "finish_code": "",
+      "status": "ok",
+      "problem": null,
+      "row": 9,
+      "raw": {
+        "Item": "FK-GSK-008",
+        "Description": "EPDM Wedge Gasket 6 mm (Demo)",
+        "Qty": "35",
+        "Length": "1000",
+        "Finish": ""
+      }
+    },
+    {
+      "item_code": "FK-DIE-014",
+      "description": "Curtain Wall Unitised Cover Cap 178x30 (Demo)",
+      "qty": 51,
+      "length_mm": 4200,
+      "raw_length": "4200",
+      "length_unit": "mm",
+      "finish_code": "FK-PC-9005",
+      "status": "ok",
+      "problem": null,
+      "row": 11,
+      "raw": {
+        "Item": "FK-DIE-014",
+        "Description": "Curtain Wall Unitised Cover Cap 178x30 (Demo)",
+        "Qty": "51",
+        "Length": "4200",
+        "Finish": "FK-PC-9005"
+      }
+    },
+    {
+      "item_code": "FK-DIE-003",
+      "description": "Curtain Wall Unitised Mullion 96x144 (Demo)",
+      "qty": 15,
+      "length_mm": 4200,
+      "raw_length": "4200",
+      "length_unit": "mm",
+      "finish_code": "FK-PC-3005",
+      "status": "ok",
+      "problem": null,
+      "row": 12,
+      "raw": {
+        "Item": "FK-DIE-003",
+        "Description": "Curtain Wall Unitised Mullion 96x144 (Demo)",
+        "Qty": "15",
+        "Length": "4200",
+        "Finish": "FK-PC-3005"
+      }
+    },
+    {
+      "item_code": "FK-DIE-054",
+      "description": "Sliding Window Cover Cap 139x137 (Demo)",
+      "qty": 76,
+      "length_mm": 3600,
+      "raw_length": "3600",
+      "length_unit": "mm",
+      "finish_code": "FK-PC-7035",
+      "status": "ok",
+      "problem": null,
+      "row": 14,
+      "raw": {
+        "Item": "FK-DIE-054",
+        "Description": "Sliding Window Cover Cap 139x137 (Demo)",
+        "Qty": "76",
+        "Length": "3600",
+        "Finish": "FK-PC-7035"
+      }
+    },
+    {
+      "item_code": "FK-DIE-042",
+      "description": "Sliding Window Mullion 40x80 (Demo)",
+      "qty": 77,
+      "length_mm": 4200,
+      "raw_length": "4200",
+      "length_unit": "mm",
+      "finish_code": "FK-PC-7016",
+      "status": "ok",
+      "problem": null,
+      "row": 15,
+      "raw": {
+        "Item": "FK-DIE-042",
+        "Description": "Sliding Window Mullion 40x80 (Demo)",
+        "Qty": "77",
+        "Length": "4200",
+        "Finish": "FK-PC-7016"
+      }
+    },
+    {
+      "item_code": "FK-GSK-017",
+      "description": "EPDM Wedge Gasket 4 mm (Demo)",
+      "qty": 50,
+      "length_mm": 3000,
+      "raw_length": "3000",
+      "length_unit": "mm",
+      "finish_code": "",
+      "status": "ok",
+      "problem": null,
+      "row": 17,
+      "raw": {
+        "Item": "FK-GSK-017",
+        "Description": "EPDM Wedge Gasket 4 mm (Demo)",
+        "Qty": "50",
+        "Length": "3000",
+        "Finish": ""
+      }
+    },
+    {
+      "item_code": "FK-DIE-026",
+      "description": "Semi-Unitised Transom 87x47 (Demo)",
+      "qty": 64,
+      "length_mm": 4200,
+      "raw_length": "4200",
+      "length_unit": "mm",
+      "finish_code": "FK-PC-WG-WAL",
+      "status": "ok",
+      "problem": null,
+      "row": 18,
+      "raw": {
+        "Item": "FK-DIE-026",
+        "Description": "Semi-Unitised Transom 87x47 (Demo)",
+        "Qty": "64",
+        "Length": "4200",
+        "Finish": "FK-PC-WG-WAL"
+      }
+    },
+    {
+      "item_code": "FK-GSK-001",
+      "description": "EPDM Glazing Gasket 12 mm (Demo)",
+      "qty": 58,
+      "length_mm": 2000,
+      "raw_length": "2.0 m",
+      "length_unit": "m",
+      "finish_code": "",
+      "status": "ok",
+      "problem": null,
+      "row": 19,
+      "raw": {
+        "Item": "FK-GSK-001",
+        "Description": "EPDM Glazing Gasket 12 mm (Demo)",
+        "Qty": "58",
+        "Length": "2.0 m",
+        "Finish": ""
+      }
+    },
+    {
+      "item_code": "FK-DIE-042",
+      "description": "Sliding Window Mullion 40x80 (Demo)",
+      "qty": 21,
+      "length_mm": 3000,
+      "raw_length": "3.0 m",
+      "length_unit": "m",
+      "finish_code": "FK-PC-7016",
+      "status": "ok",
+      "problem": null,
+      "row": 20,
+      "raw": {
+        "Item": "FK-DIE-042",
+        "Description": "Sliding Window Mullion 40x80 (Demo)",
+        "Qty": "21",
+        "Length": "3.0 m",
+        "Finish": "FK-PC-7016"
+      }
+    },
+    {
+      "item_code": "FK-DIE-046",
+      "description": "Sliding Window Transom 63x90 (Demo)",
+      "qty": 55,
+      "length_mm": 3000,
+      "raw_length": "3000",
+      "length_unit": "mm",
+      "finish_code": "FK-PC-7035",
+      "status": "ok",
+      "problem": null,
+      "row": 22,
+      "raw": {
+        "Item": "FK-DIE-046",
+        "Description": "Sliding Window Transom 63x90 (Demo)",
+        "Qty": "55",
+        "Length": "3000",
+        "Finish": "FK-PC-7035"
+      }
+    }
+  ],
+  "problems": [
+    {
+      "row": 6,
+      "type": "unknown_item_code",
+      "field": "item_code",
+      "value": "FK-DIE-999",
+      "suggestion": null
+    }
+  ],
+  "total_lines": 13,
+  "problem_count": 1
+}

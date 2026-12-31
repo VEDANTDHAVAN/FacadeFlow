@@ -11,6 +11,8 @@ rapidfuzz
 pdfplumber
 openpyxl
 pandas
+reportlab
+Pillow
 pytest
 httpx
 python-jose

@@ -1,0 +1,277 @@
+{
+  "fake": true,
+  "source_file": "pdf/FK-PROJECT-F_MTO_v1.pdf",
+  "companion_file": null,
+  "format": "pdf",
+  "layout": "table",
+  "sheet": null,
+  "header_row": 1,
+  "row_basis": "table_row",
+  "columns": {
+    "item_code": "Item Code",
+    "description": "Description",
+    "qty": "Qty",
+    "length": "Length (mm)",
+    "finish_code": "Finish"
+  },
+  "lines": [
+    {
+      "item_code": "FK-GSK-023",
+      "description": "EPDM Wedge Gasket 10 mm (Demo)",
+      "qty": 31,
+      "length_mm": 6000,
+      "raw_length": "6000",
+      "length_unit": "mm",
+      "finish_code": "",
+      "status": "ok",
+      "problem": null,
+      "row": 2,
+      "raw": {
+        "Item Code": "FK-GSK-023",
+        "Description": "EPDM Wedge Gasket 10 mm (Demo)",
+        "Qty": "31",
+        "Length (mm)": "6000",
+        "Finish": ""
+      }
+    },
+    {
+      "item_code": "FK-THB-008",
+      "description": "PA66-GF25 Thermal Break 28 mm (Demo)",
+      "qty": 46,
+      "length_mm": 6500,
+      "raw_length": "6500",
+      "length_unit": "mm",
+      "finish_code": "",
+      "status": "ok",
+      "problem": null,
+      "row": 3,
+      "raw": {
+        "Item Code": "FK-THB-008",
+        "Description": "PA66-GF25 Thermal Break 28 mm (Demo)",
+        "Qty": "46",
+        "Length (mm)": "6500",
+        "Finish": ""
+      }
+    },
+    {
+      "item_code": "FK-DIE-048",
+      "description": "Sliding Window Transom 67x138 (Demo)",
+      "qty": 19,
+      "length_mm": 4800,
+      "raw_length": "4800",
+      "length_unit": "mm",
+      "finish_code": "",
+      "status": "needs_review",
+      "problem": "missing_finish",
+      "row": 4,
+      "raw": {
+        "Item Code": "FK-DIE-048",
+        "Description": "Sliding Window Transom 67x138 (Demo)",
+        "Qty": "19",
+        "Length (mm)": "4800",
+        "Finish": ""
+      }
+    },
+    {
+      "item_code": "FK-DIE-050",
+      "description": "Sliding Window Pressure Plate 80x151 (Demo)",
+      "qty": 38,
+      "length_mm": 2100,
+      "raw_length": "2100",
+      "length_unit": "mm",
+      "finish_code": "FK-PC-6005",
+      "status": "ok",
+      "problem": null,
+      "row": 5,
+      "raw": {
+        "Item Code": "FK-DIE-050",
+        "Description": "Sliding Window Pressure Plate 80x151 (Demo)",
+        "Qty": "38",
+        "Length (mm)": "2100",
+        "Finish": "FK-PC-6005"
+      }
+    },
+    {
+      "item_code": "FK-DIE-035",
+      "description": "Semi-Unitised Cover Cap 150x62 (Demo)",
+      "qty": 26,
+      "length_mm": 3600,
+      "raw_length": "3600",
+      "length_unit": "mm",
+      "finish_code": "FK-PC-6005",
+      "status": "ok",
+      "problem": null,
+      "row": 6,
+      "raw": {
+        "Item Code": "FK-DIE-035",
+        "Description": "Semi-Unitised Cover Cap 150x62 (Demo)",
+        "Qty": "26",
+        "Length (mm)": "3600",
+        "Finish": "FK-PC-6005"
+      }
+    },
+    {
+      "item_code": "FK-DIE-048",
+      "description": "Sliding Window Transom 67x138 (Demo)",
+      "qty": 17,
+      "length_mm": 6500,
+      "raw_length": "6500",
+      "length_unit": "mm",
+      "finish_code": "FK-AN-BLK",
+      "status": "ok",
+      "problem": null,
+      "row": 7,
+      "raw": {
+        "Item Code": "FK-DIE-048",
+        "Description": "Sliding Window Transom 67x138 (Demo)",
+        "Qty": "17",
+        "Length (mm)": "6500",
+        "Finish": "FK-AN-BLK"
+      }
+    },
+    {
+      "item_code": "FK-DIE-025",
+      "description": "Semi-Unitised Transom 178x45 (Demo)",
+      "qty": 90,
+      "length_mm": 3000,
+      "raw_length": "3000",
+      "length_unit": "mm",
+      "finish_code": "FK-PC-WG-OAK",
+      "status": "ok",
+      "problem": null,
+      "row": 8,
+      "raw": {
+        "Item Code": "FK-DIE-025",
+        "Description": "Semi-Unitised Transom 178x45 (Demo)",
+        "Qty": "90",
+        "Length (mm)": "3000",
+        "Finish": "FK-PC-WG-OAK"
+      }
+    },
+    {
+      "item_code": "FK-GSK-014",
+      "description": "EPDM Wedge Gasket 6 mm (Demo)",
+      "qty": 15,
+      "length_mm": 3000,
+      "raw_length": "3000",
+      "length_unit": "mm",
+      "finish_code": "",
+      "status": "ok",
+      "problem": null,
+      "row": 9,
+      "raw": {
+        "Item Code": "FK-GSK-014",
+        "Description": "EPDM Wedge Gasket 6 mm (Demo)",
+        "Qty": "15",
+        "Length (mm)": "3000",
+        "Finish": ""
+      }
+    },
+    {
+      "item_code": "FK-DIE-042",
+      "description": "Sliding Window Mullion 40x80 (Demo)",
+      "qty": 35,
+      "length_mm": 3600,
+      "raw_length": "3600",
+      "length_unit": "mm",
+      "finish_code": "FK-PC-8017",
+      "status": "ok",
+      "problem": null,
+      "row": 10,
+      "raw": {
+        "Item Code": "FK-DIE-042",
+        "Description": "Sliding Window Mullion 40x80 (Demo)",
+        "Qty": "35",
+        "Length (mm)": "3600",
+        "Finish": "FK-PC-8017"
+      }
+    },
+    {
+      "item_code": "FK-GSK-014",
+      "description": "EPDM Wedge Gasket 6 mm (Demo)",
+      "qty": 80,
+      "length_mm": 3000,
+      "raw_length": "3000",
+      "length_unit": "mm",
+      "finish_code": "",
+      "status": "ok",
+      "problem": null,
+      "row": 11,
+      "raw": {
+        "Item Code": "FK-GSK-014",
+        "Description": "EPDM Wedge Gasket 6 mm (Demo)",
+        "Qty": "80",
+        "Length (mm)": "3000",
+        "Finish": ""
+      }
+    },
+    {
+      "item_code": "FK-DIE-044",
+      "description": "Sliding Window Mullion 84x107 (Demo)",
+      "qty": 54,
+      "length_mm": 3000,
+      "raw_length": "3000",
+      "length_unit": "mm",
+      "finish_code": "FK-PC-9005",
+      "status": "ok",
+      "problem": null,
+      "row": 12,
+      "raw": {
+        "Item Code": "FK-DIE-044",
+        "Description": "Sliding Window Mullion 84x107 (Demo)",
+        "Qty": "54",
+        "Length (mm)": "3000",
+        "Finish": "FK-PC-9005"
+      }
+    },
+    {
+      "item_code": "FK-DIE-036",
+      "description": "Semi-Unitised Window Frame 103x56 (Demo)",
+      "qty": 49,
+      "length_mm": 2400,
+      "raw_length": "2400",
+      "length_unit": "mm",
+      "finish_code": "FK-AN-CHM",
+      "status": "ok",
+      "problem": null,
+      "row": 13,
+      "raw": {
+        "Item Code": "FK-DIE-036",
+        "Description": "Semi-Unitised Window Frame 103x56 (Demo)",
+        "Qty": "49",
+        "Length (mm)": "2400",
+        "Finish": "FK-AN-CHM"
+      }
+    },
+    {
+      "item_code": "FK-DIE-031",
+      "description": "Semi-Unitised Pressure Plate 107x59 (Demo)",
+      "qty": 75,
+      "length_mm": 3600,
+      "raw_length": "3600",
+      "length_unit": "mm",
+      "finish_code": "FK-PC-WG-OAK",
+      "status": "ok",
+      "problem": null,
+      "row": 14,
+      "raw": {
+        "Item Code": "FK-DIE-031",
+        "Description": "Semi-Unitised Pressure Plate 107x59 (Demo)",
+        "Qty": "75",
+        "Length (mm)": "3600",
+        "Finish": "FK-PC-WG-OAK"
+      }
+    }
+  ],
+  "problems": [
+    {
+      "row": 4,
+      "type": "missing_finish",
+      "field": "finish_code",
+      "value": "",
+      "suggestion": "Choose a finish_code from finishes.csv"
+    }
+  ],
+  "total_lines": 13,
+  "problem_count": 1
+}

@@ -1,0 +1,5 @@
+vendor_code,name,gstin,category,city,contact_name,phone,email,payment_terms,lead_time_days
+FAKE-V-EXT,FAKE Extrusion Co,99AAAAA0000A1Z5,extrusion,FAKECITY,FAKE Person A,0000000000,fake-a@example.invalid,30 days,14
+FAKE-V-POW,FAKE Powder Co,99AAAAA0000A1Z6,powder_coating,FAKECITY,FAKE Person B,0000000001,fake-b@example.invalid,45 days,7
+FAKE-V-GSK,FAKE Gasket Co,99AAAAA0000A1Z7,gasket,FAKECITY,FAKE Person C,0000000002,fake-c@example.invalid,30 days,5
+FAKE-V-THB,FAKE Thermal Break Co,99AAAAA0000A1Z8,thermal_break,FAKECITY,FAKE Person D,0000000003,fake-d@example.invalid,30 days,10

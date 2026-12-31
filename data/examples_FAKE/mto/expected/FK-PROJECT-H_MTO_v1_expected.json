@@ -1,0 +1,277 @@
+{
+  "fake": true,
+  "source_file": "scanned/FK-PROJECT-H_MTO_v1.pdf",
+  "companion_file": "scanned/FK-PROJECT-H_MTO_v1.png",
+  "format": "scanned",
+  "layout": "raster",
+  "sheet": null,
+  "header_row": 1,
+  "row_basis": "table_row",
+  "columns": {
+    "item_code": "Item",
+    "description": "Description",
+    "qty": "Qty",
+    "length": "Length (mm)",
+    "finish_code": "Finish"
+  },
+  "lines": [
+    {
+      "item_code": "FK-DIE-026",
+      "description": "Semi-Unitised Transom 87x47 (Demo)",
+      "qty": 3,
+      "length_mm": 6500,
+      "raw_length": "6500",
+      "length_unit": "mm",
+      "finish_code": "FK-PC-WG-WAL",
+      "status": "ok",
+      "problem": null,
+      "row": 2,
+      "raw": {
+        "Item": "FK-DIE-026",
+        "Description": "Semi-Unitised Transom 87x47 (Demo)",
+        "Qty": "3",
+        "Length (mm)": "6500",
+        "Finish": "FK-PC-WG-WAL"
+      }
+    },
+    {
+      "item_code": "FK-DIE-005",
+      "description": "Curtain Wall Unitised Transom 60x105 (Demo)",
+      "qty": 38,
+      "length_mm": 6500,
+      "raw_length": "6500",
+      "length_unit": "mm",
+      "finish_code": "FK-AN-CHM",
+      "status": "ok",
+      "problem": null,
+      "row": 3,
+      "raw": {
+        "Item": "FK-DIE-005",
+        "Description": "Curtain Wall Unitised Transom 60x105 (Demo)",
+        "Qty": "38",
+        "Length (mm)": "6500",
+        "Finish": "FK-AN-CHM"
+      }
+    },
+    {
+      "item_code": "FK-DIE-036",
+      "description": "Semi-Unitised Window Frame 103x56 (Demo)",
+      "qty": 46,
+      "length_mm": 4200,
+      "raw_length": "4200",
+      "length_unit": "mm",
+      "finish_code": "FK-PC-3005",
+      "status": "ok",
+      "problem": null,
+      "row": 4,
+      "raw": {
+        "Item": "FK-DIE-036",
+        "Description": "Semi-Unitised Window Frame 103x56 (Demo)",
+        "Qty": "46",
+        "Length (mm)": "4200",
+        "Finish": "FK-PC-3005"
+      }
+    },
+    {
+      "item_code": "FK-THB-005",
+      "description": "PA66-GF25 Thermal Break 22 mm (Demo)",
+      "qty": 79,
+      "length_mm": 3000,
+      "raw_length": "3000",
+      "length_unit": "mm",
+      "finish_code": "",
+      "status": "ok",
+      "problem": null,
+      "row": 5,
+      "raw": {
+        "Item": "FK-THB-005",
+        "Description": "PA66-GF25 Thermal Break 22 mm (Demo)",
+        "Qty": "79",
+        "Length (mm)": "3000",
+        "Finish": ""
+      }
+    },
+    {
+      "item_code": "FK-THB-008",
+      "description": "PA66-GF25 Thermal Break 28 mm (Demo)",
+      "qty": 75,
+      "length_mm": 6500,
+      "raw_length": "6500",
+      "length_unit": "mm",
+      "finish_code": "",
+      "status": "ok",
+      "problem": null,
+      "row": 6,
+      "raw": {
+        "Item": "FK-THB-008",
+        "Description": "PA66-GF25 Thermal Break 28 mm (Demo)",
+        "Qty": "75",
+        "Length (mm)": "6500",
+        "Finish": ""
+      }
+    },
+    {
+      "item_code": "FK-DIE-012",
+      "description": "Curtain Wall Unitised Cover Cap 69x98 (Demo)",
+      "qty": 15,
+      "length_mm": 6500,
+      "raw_length": "6500",
+      "length_unit": "mm",
+      "finish_code": "FK-PC-6005",
+      "status": "ok",
+      "problem": null,
+      "row": 7,
+      "raw": {
+        "Item": "FK-DIE-012",
+        "Description": "Curtain Wall Unitised Cover Cap 69x98 (Demo)",
+        "Qty": "15",
+        "Length (mm)": "6500",
+        "Finish": "FK-PC-6005"
+      }
+    },
+    {
+      "item_code": "FK-DIE-033",
+      "description": "Semi-Unitised Cover Cap 51x30 (Demo)",
+      "qty": 16,
+      "length_mm": 4200,
+      "raw_length": "4200",
+      "length_unit": "mm",
+      "finish_code": "FK-PC-9010",
+      "status": "ok",
+      "problem": null,
+      "row": 8,
+      "raw": {
+        "Item": "FK-DIE-033",
+        "Description": "Semi-Unitised Cover Cap 51x30 (Demo)",
+        "Qty": "16",
+        "Length (mm)": "4200",
+        "Finish": "FK-PC-9010"
+      }
+    },
+    {
+      "item_code": "FK-GSK-009",
+      "description": "EPDM Compression Gasket 12 mm (Demo)",
+      "qty": 90,
+      "length_mm": 3000,
+      "raw_length": "3000",
+      "length_unit": "mm",
+      "finish_code": "",
+      "status": "ok",
+      "problem": null,
+      "row": 9,
+      "raw": {
+        "Item": "FK-GSK-009",
+        "Description": "EPDM Compression Gasket 12 mm (Demo)",
+        "Qty": "90",
+        "Length (mm)": "3000",
+        "Finish": ""
+      }
+    },
+    {
+      "item_code": "FK-THB-005",
+      "description": "PA66-GF25 Thermal Break 22 mm (Demo)",
+      "qty": 79,
+      "length_mm": 3000,
+      "raw_length": "3000",
+      "length_unit": "mm",
+      "finish_code": "",
+      "status": "needs_review",
+      "problem": "duplicate_line",
+      "row": 10,
+      "raw": {
+        "Item": "FK-THB-005",
+        "Description": "PA66-GF25 Thermal Break 22 mm (Demo)",
+        "Qty": "79",
+        "Length (mm)": "3000",
+        "Finish": ""
+      }
+    },
+    {
+      "item_code": "FK-GSK-025",
+      "description": "EPDM Glazing Gasket 8 mm (Demo)",
+      "qty": 89,
+      "length_mm": 6000,
+      "raw_length": "6000",
+      "length_unit": "mm",
+      "finish_code": "",
+      "status": "ok",
+      "problem": null,
+      "row": 11,
+      "raw": {
+        "Item": "FK-GSK-025",
+        "Description": "EPDM Glazing Gasket 8 mm (Demo)",
+        "Qty": "89",
+        "Length (mm)": "6000",
+        "Finish": ""
+      }
+    },
+    {
+      "item_code": "FK-DIE-038",
+      "description": "Semi-Unitised Window Frame 137x39 (Demo)",
+      "qty": 16,
+      "length_mm": 6000,
+      "raw_length": "6000",
+      "length_unit": "mm",
+      "finish_code": "FK-AN-CLR",
+      "status": "ok",
+      "problem": null,
+      "row": 12,
+      "raw": {
+        "Item": "FK-DIE-038",
+        "Description": "Semi-Unitised Window Frame 137x39 (Demo)",
+        "Qty": "16",
+        "Length (mm)": "6000",
+        "Finish": "FK-AN-CLR"
+      }
+    },
+    {
+      "item_code": "FK-DIE-025",
+      "description": "Semi-Unitised Transom 178x45 (Demo)",
+      "qty": 88,
+      "length_mm": 3000,
+      "raw_length": "3000",
+      "length_unit": "mm",
+      "finish_code": "FK-PC-WG-OAK",
+      "status": "ok",
+      "problem": null,
+      "row": 13,
+      "raw": {
+        "Item": "FK-DIE-025",
+        "Description": "Semi-Unitised Transom 178x45 (Demo)",
+        "Qty": "88",
+        "Length (mm)": "3000",
+        "Finish": "FK-PC-WG-OAK"
+      }
+    },
+    {
+      "item_code": "FK-DIE-052",
+      "description": "Sliding Window Cover Cap 79x84 (Demo)",
+      "qty": 47,
+      "length_mm": 4800,
+      "raw_length": "4800",
+      "length_unit": "mm",
+      "finish_code": "FK-PC-3005",
+      "status": "ok",
+      "problem": null,
+      "row": 14,
+      "raw": {
+        "Item": "FK-DIE-052",
+        "Description": "Sliding Window Cover Cap 79x84 (Demo)",
+        "Qty": "47",
+        "Length (mm)": "4800",
+        "Finish": "FK-PC-3005"
+      }
+    }
+  ],
+  "problems": [
+    {
+      "row": 10,
+      "type": "duplicate_line",
+      "field": "line",
+      "value": "FK-THB-005",
+      "suggestion": "Already present on row 5"
+    }
+  ],
+  "total_lines": 13,
+  "problem_count": 1
+}
