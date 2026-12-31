@@ -1,0 +1,17 @@
+fastapi
+uvicorn[standard]
+sqlalchemy>=2
+alembic
+psycopg[binary]
+pydantic>=2
+pydantic-settings
+python-multipart
+boto3
+rapidfuzz
+pdfplumber
+openpyxl
+pandas
+pytest
+httpx
+python-jose
+passlib[bcrypt]
