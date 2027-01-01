@@ -3,15 +3,80 @@
 Internal order-to-delivery platform for Facade One LLP (India): master data, client PO -> vendor PO traceability, AI MTO/drawing parser, and document control.
 
 ## Phase 1 scope
-Digital core + MTO automation (see docs/PHASE1.md).
+
+Digital core + MTO automation (see docs/PHASE1.md). Stage 1 (this release): SQLAlchemy 2 models + Alembic migrations, master data CRUD APIs, auth (JWT, four roles), CSV/XLSX import/export, and seed.
 
 ## Quick start
+
+You can run the stack either with Docker (Postgres + MinIO + API + Web) or, if you don't have Docker Desktop running, entirely on SQLite with no database server at all.
+
+### Option A — Docker (full stack)
+
 ```
 cp .env.example .env
 docker compose up --build
 ```
-- API docs: http://localhost:8000/docs
+
+- API: http://localhost:8000 (docs at /docs)
 - Web: http://localhost:5173
+
+Then seed the database:
+
+```
+cd backend
+python scripts/seed.py
+```
+
+### Option B — SQLite (no Docker, no Postgres/MinIO needed)
+
+Good for trying things out locally. Object-storage bucket creation is skipped with a warning (MinIO is only needed by the parser in Stage 3).
+
+```
+cd backend
+# 1. Create schema
+FF_DATABASE_URL=sqlite:///./ff.db python -m alembic upgrade head
+# 2. Seed roles, admin user, and FAKE demo data through the normal import path
+FF_DATABASE_URL=sqlite:///./ff.db python scripts/seed.py
+# 3. Run the API
+FF_DATABASE_URL=sqlite:///./ff.db DATABASE_URL=sqlite:///./ff.db uvicorn app.main:app --reload
+```
+
+API: http://localhost:8000 (docs at /docs)
+
+Default admin account (created by the seed): `admin@example.com` / `admin123` (role: admin).
+
+The web frontend proxies `/api` to `http://localhost:8000`:
+
+```
+cd frontend
+npm install
+npm run dev   # http://localhost:5173
+```
+
+### Verify it works
+
+```
+# health
+curl http://localhost:8000/health
+
+# login (returns a JWT)
+curl -X POST http://localhost:8000/api/v1/auth/login-json \
+  -H 'Content-Type: application/json' \
+  -d '{"email":"admin@example.com","password":"admin123"}'
+
+# authenticated master-data list (use the access_token from login)
+curl http://localhost:8000/api/v1/systems \
+  -H 'Authorization: Bearer <access_token>'
+```
+
+## Tests
+
+```
+cd backend
+python -m pytest
+```
+
+Target: all green (52 Stage-1 tests plus the pre-existing validator/fake-demo/health tests).
 
 ## Prepare your data
 
@@ -49,14 +114,16 @@ All Phase 1 input files use the exact column headers in `data/templates/`
 ## FAKE demo data (testing only)
 
 Generate reproducible FAKE demo data (seed `42`) and load it through the normal
-import path (`backend/app/services/importer.py`; Stage 1 DB persistence is not
-wired yet):
+import path (`backend/app/services/importer.py`; Stage 1 persists master data
+and the demo order chain into the database):
 
 ```
 make demo-data
+# or, to also load into the DB:
+make seed
 # or:
 python backend/scripts/generate_fake_data.py --seed 42
-python backend/scripts/load_fake_data.py
+python backend/scripts/seed.py
 ```
 
 This writes `data/examples_FAKE/demo/` (catalogue, 8 vendors, rates, 10 client
@@ -72,5 +139,14 @@ Validate the generated CSVs and run the full test suite:
 python backend/scripts/validate_inputs.py data/examples_FAKE/demo
 cd backend && python -m pytest
 ```
+
+## Makefile targets
+
+| Target | Purpose |
+| --- | --- |
+| `make demo-data` | Generate FAKE demo CSVs |
+| `make seed` | Seed DB: roles, admin user, bucket, demo data |
+| `make test` | Run backend test suite |
+| `make validate-demo` | Validate the FAKE demo CSVs |
 
 Never commit real client data, prices, GSTINs or contact details.
