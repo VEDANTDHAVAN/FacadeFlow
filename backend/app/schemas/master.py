@@ -157,8 +157,8 @@ class FabricatorOut(FabricatorIn):
 
 
 class ProjectIn(BaseModel):
-    project_ref: str
-    fabricator_name: Optional[str] = None
+    project_ref: Optional[str] = None
+    fabricator_name: str
     name: str
     status: str = 'active'
     start_date: Optional[date] = None

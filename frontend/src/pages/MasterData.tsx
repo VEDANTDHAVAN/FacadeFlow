@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react'
+import { useState, useEffect } from 'react'
 import { api, apiForm, apiDownload } from '../api/client'
 import { clearToken } from '../api/auth'
 import { navigate } from '../App'
@@ -241,9 +241,9 @@ const TABLES: TableConfig[] = [
       { key: 'notes', label: 'Notes' },
     ],
     createFields: [
-      { name: 'project_ref', label: 'Project Ref', type: 'text', required: true },
+      { name: 'project_ref', label: 'Project Ref (optional)', type: 'text' },
       { name: 'name', label: 'Name', type: 'text', required: true },
-      { name: 'fabricator_name', label: 'Fabricator Name', type: 'text' },
+      { name: 'fabricator_name', label: 'Fabricator Name', type: 'text', required: true },
       { name: 'status', label: 'Status', type: 'select', options: ['active', 'on_hold', 'closed'], required: true },
       { name: 'start_date', label: 'Start Date', type: 'date' },
       { name: 'notes', label: 'Notes', type: 'textarea' },
@@ -524,15 +524,6 @@ export default function MasterData() {
     }
   }
 
-  const finishOptions = useMemo(async () => {
-    try {
-      const data = await api<any>('/finishes?page_size=200')
-      return data.items.map((i: any) => i.finish_code)
-    } catch {
-      return []
-    }
-  }, [])
-
   return (
     <div className="main">
       <div className="topbar">
@@ -541,6 +532,13 @@ export default function MasterData() {
         </div>
         <div className="user-chip">
           Authenticated
+          <button
+            className="btn btn-secondary btn-sm"
+            onClick={() => navigate('/orders')}
+            style={{ marginLeft: 8 }}
+          >
+            Orders &amp; trace
+          </button>
           <button
             className="btn btn-secondary btn-sm"
             onClick={() => {

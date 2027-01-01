@@ -653,10 +653,21 @@ def list_projects(db, q, status, page, page_size):
 
 
 def create_project(db, data, actor_id):
-    if db.scalar(select(Project).where(Project.project_ref == data.project_ref)):
+    if not data.fabricator_name:
+        raise HTTPException(400, 'fabricator_name is required for project numbering')
+    project_ref = data.project_ref
+    if not project_ref:
+        prefix = f'FO-{date.today().strftime("%y")}-'
+        existing_refs = db.scalars(select(Project.project_ref).where(Project.project_ref.like(f'{prefix}%'))).all()
+        next_number = max(
+            (int(value[len(prefix):]) for value in existing_refs if value[len(prefix):].isdigit()),
+            default=0,
+        ) + 1
+        project_ref = f'{prefix}{next_number:03d}'
+    if db.scalar(select(Project).where(Project.project_ref == project_ref)):
         raise HTTPException(409, 'project_ref already exists')
-    fabricator = _get_fabricator_by_name(db, data.fabricator_name) if data.fabricator_name else None
-    obj = Project(project_ref=data.project_ref, fabricator_id=fabricator.fabricator_id if fabricator else None,
+    fabricator = _get_fabricator_by_name(db, data.fabricator_name)
+    obj = Project(project_ref=project_ref, fabricator_id=fabricator.fabricator_id if fabricator else None,
                   name=data.name, status=data.status, start_date=data.start_date, notes=data.notes)
     db.add(obj)
     db.flush()
@@ -670,10 +681,11 @@ def update_project(db, project_id, data, actor_id):
     obj = db.get(Project, project_id)
     if not obj or obj.is_deleted:
         raise HTTPException(404, 'Project not found')
-    _unique_code(db, Project, Project.project_ref, data.project_ref, exclude_obj=project_id)
-    fabricator = _get_fabricator_by_name(db, data.fabricator_name) if data.fabricator_name else None
+    project_ref = data.project_ref or obj.project_ref
+    _unique_code(db, Project, Project.project_ref, project_ref, exclude_obj=project_id)
+    fabricator = _get_fabricator_by_name(db, data.fabricator_name)
     before = _project_to_dict(obj)
-    obj.project_ref = data.project_ref
+    obj.project_ref = project_ref
     obj.fabricator_id = fabricator.fabricator_id if fabricator else None
     obj.name = data.name
     obj.status = data.status

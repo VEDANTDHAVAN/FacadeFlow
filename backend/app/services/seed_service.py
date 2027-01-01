@@ -262,20 +262,34 @@ def load_demo_master_data(db: Session, directory: Path, actor_id) -> dict[str, i
 def _derive_fabricators_projects(db: Session, directory: Path) -> None:
     fab_names = set()
     proj_refs = set()
+    project_fabricators: dict[str, str] = {}
     for fname in ('client_pos.csv', 'vendor_pos.csv'):
         for row in read_table(directory / fname):
-            if (row.get('fabricator') or '').strip():
-                fab_names.add(row['fabricator'].strip())
-            if (row.get('project_ref') or '').strip():
-                proj_refs.add(row['project_ref'].strip())
-    existing_fabs = {r.name for r in db.scalars(select(Fabricator)).all()}
+            fabricator_name = (row.get('fabricator') or '').strip()
+            project_ref = (row.get('project_ref') or '').strip()
+            if fabricator_name:
+                fab_names.add(fabricator_name)
+                if project_ref:
+                    project_fabricators.setdefault(project_ref, fabricator_name)
+            if project_ref:
+                proj_refs.add(project_ref)
+    fabricators = {r.name: r for r in db.scalars(select(Fabricator)).all()}
     for name in sorted(fab_names):
-        if name not in existing_fabs:
-            db.add(Fabricator(name=name))
-    existing_projs = {r.project_ref for r in db.scalars(select(Project)).all()}
+        if name not in fabricators:
+            fabricator = Fabricator(name=name)
+            db.add(fabricator)
+            db.flush()
+            fabricators[name] = fabricator
+    projects = {r.project_ref: r for r in db.scalars(select(Project)).all()}
     for ref in sorted(proj_refs):
-        if ref not in existing_projs:
-            db.add(Project(project_ref=ref, name=ref, status='active'))
+        project = projects.get(ref)
+        if project is None:
+            project = Project(project_ref=ref, name=ref, status='active')
+            db.add(project)
+            projects[ref] = project
+        fabricator_name = project_fabricators.get(ref)
+        if fabricator_name and project.fabricator_id is None:
+            project.fabricator = fabricators[fabricator_name]
     db.commit()
 
 
