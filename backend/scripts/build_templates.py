@@ -100,19 +100,19 @@ SPECS = {
     },
     'client_pos': {
         'columns': ['po_no', 'date', 'fabricator', 'project_ref', 'item_code',
-                    'finish_code', 'qty', 'length_mm', 'rate_inr', 'gst_pct'],
+                    'finish_code', 'qty', 'length_mm', 'unit', 'rate_inr', 'gst_pct'],
         'instructions': [
             'One row per PO line; repeat po_no for each line of the same PO.',
             'date: ISO date YYYY-MM-DD.',
             'item_code must exist in profiles.csv, gaskets.csv or thermal_breaks.csv.',
             'finish_code must exist in finishes.csv (blank allowed for non-finished items).',
-            'qty: positive integer; length_mm: positive number; rate_inr >= 0; gst_pct between 0 and 100.',
+            'qty: positive number; length_mm: positive number; unit: e.g. pcs, kg or m; rate_inr >= 0; gst_pct between 0 and 100.',
         ],
         'validations': [
             ('G', 'whole', 'greaterThan', '0', 'qty must be > 0'),
             ('H', 'decimal', 'greaterThan', '0', 'length_mm must be > 0'),
-            ('I', 'decimal', 'greaterThanOrEqual', '0', 'rate_inr must be >= 0'),
-            ('J', 'decimal', 'between', '0', '100', 'gst_pct must be between 0 and 100'),
+            ('J', 'decimal', 'greaterThanOrEqual', '0', 'rate_inr must be >= 0'),
+            ('K', 'decimal', 'between', '0', '100', 'gst_pct must be between 0 and 100'),
         ],
     },
     'vendor_pos': {

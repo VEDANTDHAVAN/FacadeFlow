@@ -24,6 +24,7 @@ from app.services.master_import import MASTER_TABLES, import_table, read_upload
 
 router = APIRouter(tags=['master'])
 write_roles = require_roles('admin', 'sales_estimator', 'purchase')
+project_write_roles = require_roles('admin', 'sales_estimator')
 admin_roles = require_roles('admin')
 read_roles = require_roles('admin', 'sales_estimator', 'purchase', 'viewer')
 
@@ -303,15 +304,15 @@ def list_projects(q: Optional[str] = None, status: Optional[str] = None, page: i
     return page_payload([svc._project_to_dict(i) for i in items], total, page, page_size)
 
 @router.post('/projects')
-def create_project(payload: ProjectIn, db: Session = Depends(get_db), user=Depends(write_roles)):
+def create_project(payload: ProjectIn, db: Session = Depends(get_db), user=Depends(project_write_roles)):
     return svc._project_to_dict(svc.create_project(db, payload, user.user_id))
 
 @router.put('/projects/{project_id}')
-def update_project(project_id: str, payload: ProjectIn, db: Session = Depends(get_db), user=Depends(write_roles)):
+def update_project(project_id: str, payload: ProjectIn, db: Session = Depends(get_db), user=Depends(project_write_roles)):
     return svc._project_to_dict(svc.update_project(db, project_id, payload, user.user_id))
 
 @router.delete('/projects/{project_id}')
-def delete_project(project_id: str, db: Session = Depends(get_db), user=Depends(write_roles)):
+def delete_project(project_id: str, db: Session = Depends(get_db), user=Depends(project_write_roles)):
     svc.soft_delete_project(db, project_id, user.user_id)
     return {'status': 'deleted'}
 

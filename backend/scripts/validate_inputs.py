@@ -34,7 +34,7 @@ SCHEMA = {
     'vendor_rates': ['vendor_code', 'item_code', 'finish_code', 'rate_inr', 'unit',
                      'valid_from', 'valid_to'],
     'client_pos': ['po_no', 'date', 'fabricator', 'project_ref', 'item_code',
-                   'finish_code', 'qty', 'length_mm', 'rate_inr', 'gst_pct'],
+                   'finish_code', 'qty', 'length_mm', 'unit', 'rate_inr', 'gst_pct'],
     'vendor_pos': ['po_no', 'date', 'vendor', 'project_ref', 'item_code',
                    'finish_code', 'qty', 'length_mm', 'rate_inr', 'gst_pct'],
 }
@@ -150,6 +150,8 @@ def check_unit(raw, file, row, report, *, required=True):
 def check_headers(name, headers, report):
     expected = SCHEMA[name]
     if headers == expected:
+        return True
+    if name == 'client_pos' and headers == [col for col in expected if col != 'unit']:
         return True
     missing = [col for col in expected if col not in headers]
     extra = [col for col in headers if col not in expected]
@@ -344,6 +346,8 @@ def validate(directory):
                          minimum=0, required=False)
             parse_number(row.get('gst_pct'), 'gst_pct', file, row_no, report,
                          minimum=0, maximum=100, required=False)
+            if name == 'client_pos' and 'unit' in row:
+                check_unit(row.get('unit'), file, row_no, report)
 
     return report
 

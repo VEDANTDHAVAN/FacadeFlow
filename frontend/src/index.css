@@ -233,6 +233,39 @@ form.card {
   color: #991b1b;
   border: 1px solid #fecaca;
 }
+.alert-success {
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+}
+.orders-nav {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+.field-hint {
+  color: #64748b;
+  font-size: 13px;
+  align-self: center;
+}
+.trace-heading,
+.trace-line-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.trace-line {
+  border-left: 3px solid #2563eb;
+}
+.trace-line p {
+  margin: 8px 0;
+}
+.trace-child {
+  margin-left: 16px !important;
+  color: #475569;
+}
 
 .import-card {
   border: 1px dashed #cbd5e1;

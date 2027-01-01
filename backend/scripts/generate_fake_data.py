@@ -311,6 +311,7 @@ def build_orders(rng, cat):
                 'finish_code': finish,
                 'qty': str(qty),
                 'length_mm': str(length_mm),
+                'unit': 'm' if item in cat['gasket_meta'] else 'pcs',
                 'rate_inr': f'{round(base_rate * rng.uniform(1.15, 1.35), 2):.2f}',
                 'gst_pct': '18',
             }
