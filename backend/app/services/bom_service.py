@@ -7,6 +7,7 @@ and coating area (m2) where area_m2_per_m is known on the profile.
 
 from __future__ import annotations
 
+import uuid
 from decimal import Decimal, InvalidOperation
 from typing import Optional
 
@@ -77,11 +78,11 @@ def generate_bom_from_client_po_line(db, project_id, client_po_line_id, actor_id
 
     Computes weight and coating area from the profile catalogue.
     """
-    cpl = db.get(ClientPOLine, client_po_line_id)
+    cpl = db.get(ClientPOLine, uuid.UUID(str(client_po_line_id)))
     if not cpl:
         raise HTTPException(404, 'Client PO line not found')
 
-    project = db.get(Project, project_id)
+    project = db.get(Project, uuid.UUID(str(project_id)))
     if not project:
         raise HTTPException(404, 'Project not found')
 

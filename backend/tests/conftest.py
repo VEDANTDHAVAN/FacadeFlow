@@ -23,7 +23,6 @@ from app.core.config import settings
 from app.main import app
 
 
-<<<<<<< HEAD
 def _default_postgres_test_url() -> str:
     configured = os.environ.get('DATABASE_URL') or settings.database_url
     url = make_url(configured)
@@ -92,15 +91,6 @@ def _run_alembic_migration(operation: str) -> None:
 
 test_engine = _build_test_engine(TEST_DATABASE_URL)
 TestingSessionLocal = sessionmaker(bind=test_engine, autoflush=False, autocommit=False)
-=======
-connect_args = {'check_same_thread': False} if TEST_DATABASE_URL.startswith('sqlite') else {}
-test_engine = create_engine(
-    TEST_DATABASE_URL,
-    connect_args=connect_args,
-    poolclass=StaticPool if TEST_DATABASE_URL.startswith('sqlite') else None,
-)
-TestingSessionLocal = sessionmaker(bind=test_engine, autoflush=False, autocommit=False, expire_on_commit=False)
->>>>>>> 97c5127 (feat: Stage 2 - order chain, traceability, allocations, revisions, deliveries)
 
 
 def _override_get_db() -> Generator[Session, None, None]:
