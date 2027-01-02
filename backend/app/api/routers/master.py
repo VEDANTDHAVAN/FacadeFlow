@@ -36,6 +36,8 @@ from app.services.master_import import MASTER_TABLES, import_table, read_upload
 router = APIRouter(tags=['master'])
 write_roles = require_roles('admin', 'sales_estimator', 'purchase')
 project_write_roles = require_roles('admin', 'sales_estimator')
+sales_roles = require_roles('admin', 'sales_estimator')
+purchase_roles = require_roles('admin', 'purchase')
 admin_roles = require_roles('admin')
 read_roles = require_roles('admin', 'sales_estimator', 'purchase', 'viewer')
 
@@ -363,7 +365,7 @@ def list_client_pos(q: Optional[str] = None, status: Optional[str] = None,
 
 @router.post('/client-pos', response_model=ClientPOOut)
 def create_client_po_endpoint(payload: ClientPOIn, db: Session = Depends(get_db),
-                              user=Depends(write_roles)):
+                              user=Depends(sales_roles)):
     po = order_svc.create_client_po(db, payload.model_dump(), user.user_id)
     return _client_po_to_dict(po, db)
 
@@ -520,8 +522,16 @@ def generate_bom(client_po_id: str, wastage_pct: Decimal = Query(Decimal('0'), g
     po = order_svc.get_client_po(db, client_po_id)
     if not po.project_id:
         raise HTTPException(400, 'Client PO has no project')
+    line = db.scalar(
+        select(ClientPOLine).where(
+            ClientPOLine.client_po_id == po.client_po_id,
+            ClientPOLine.status != 'cancelled',
+        ).order_by(ClientPOLine.line_no)
+    )
+    if not line:
+        raise HTTPException(404, 'Client PO line not found')
     result = generate_bom_from_client_po_line(
-        db, po.project_id, client_po_id, user.user_id,
+        db, po.project_id, line.client_po_line_id, user.user_id,
         wastage_pct=wastage_pct,
     )
     return {
@@ -543,7 +553,7 @@ from app.services.vendor_po_service import (  # noqa: E402
 
 
 class VendorPOLineIn(BaseModel):
-    line_no: int
+    line_no: int = 1
     item_kind: str = 'profile'
     item_code: str
     line_type: str = 'material'
@@ -608,7 +618,7 @@ def list_vendor_pos(q: Optional[str] = None, status: Optional[str] = None,
 
 @router.post('/vendor-pos', response_model=VendorPOOut)
 def create_vendor_po_endpoint(payload: VendorPOIn, db: Session = Depends(get_db),
-                              user=Depends(write_roles)):
+                              user=Depends(purchase_roles)):
     po = vendor_po_svc.create_vendor_po(db, payload.model_dump(), user.user_id)
     return _vendor_po_to_dict(po, db)
 
@@ -870,10 +880,10 @@ class DeliveryIn(BaseModel):
 class DeliveryOut(BaseModel):
     delivery_id: uuid.UUID
     delivery_ref: str
-    vendor_po_id: Optional[str] = None
-    vendor_id: Optional[str] = None
-    project_id: Optional[str] = None
-    delivery_date: Optional[str] = None
+    vendor_po_id: Optional[uuid.UUID] = None
+    vendor_id: Optional[uuid.UUID] = None
+    project_id: Optional[uuid.UUID] = None
+    delivery_date: Optional[date] = None
     status: str
     challan_ref: Optional[str] = None
     lr_vehicle_no: Optional[str] = None

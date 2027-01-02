@@ -159,13 +159,8 @@ class FabricatorOut(FabricatorIn):
 
 
 class ProjectIn(BaseModel):
-<<<<<<< HEAD
-    project_ref: Optional[str] = None
-    fabricator_name: str
-=======
     project_ref: Optional[str] = None  # auto-generated FO-YY-NNN if not provided
     fabricator_name: Optional[str] = None
->>>>>>> 97c5127 (feat: Stage 2 - order chain, traceability, allocations, revisions, deliveries)
     name: str
     status: str = 'active'
     start_date: Optional[date] = None
@@ -181,7 +176,7 @@ class ProjectOut(ProjectIn):
 # ---- Client PO schemas ----
 
 class ClientPOLineIn(BaseModel):
-    line_no: int
+    line_no: int = 1
     item_kind: str = 'profile'
     item_code: str
     finish_code: Optional[str] = None

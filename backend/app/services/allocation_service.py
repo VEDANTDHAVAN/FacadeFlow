@@ -13,6 +13,7 @@ Enforces:
 
 from __future__ import annotations
 
+import uuid
 from decimal import Decimal, InvalidOperation
 from typing import Optional
 
@@ -49,17 +50,25 @@ def _parse_decimal(value) -> Optional[Decimal]:
         return None
 
 
+def _to_uuid(value):
+    if value is None:
+        return None
+    if isinstance(value, uuid.UUID):
+        return value
+    return uuid.UUID(str(value))
+
+
 def _get_line_context(db, client_po_line_id, vendor_po_line_id):
     """Fetch both lines with their POs for validation."""
-    cpl = db.get(ClientPOLine, client_po_line_id)
+    cpl = db.get(ClientPOLine, _to_uuid(client_po_line_id))
     if not cpl:
         raise HTTPException(404, 'Client PO line not found')
-    vpl = db.get(VendorPOLine, vendor_po_line_id)
+    vpl = db.get(VendorPOLine, _to_uuid(vendor_po_line_id))
     if not vpl:
         raise HTTPException(404, 'Vendor PO line not found')
 
-    cp = db.get(ClientPO, cpl.client_po_id)
-    vp = db.get(VendorPO, vpl.vendor_po_id)
+    cp = db.get(ClientPO, _to_uuid(cpl.client_po_id))
+    vp = db.get(VendorPO, _to_uuid(vpl.vendor_po_id))
 
     return cpl, vpl, cp, vp
 
@@ -120,6 +129,8 @@ def _validate_allocation(db, cpl, vpl, cp, vp, allocated_qty: Decimal):
 def create_allocation(db, vendor_po_line_id, client_po_line_id, allocated_qty,
                       allocated_length_mm, note, actor_id):
     """Create a PO line allocation with full invariant validation."""
+    vendor_po_line_id = _to_uuid(vendor_po_line_id)
+    client_po_line_id = _to_uuid(client_po_line_id)
     cpl, vpl, cp, vp = _get_line_context(db, client_po_line_id, vendor_po_line_id)
 
     allocated_qty = _parse_decimal(allocated_qty)
@@ -159,7 +170,7 @@ def create_allocation(db, vendor_po_line_id, client_po_line_id, allocated_qty,
 
 def update_allocation(db, allocation_id, allocated_qty, allocated_length_mm, note, actor_id):
     """Update an existing allocation with re-validation."""
-    alloc = db.get(POLineAllocation, allocation_id)
+    alloc = db.get(POLineAllocation, _to_uuid(allocation_id))
     if not alloc:
         raise HTTPException(404, 'Allocation not found')
 
@@ -213,7 +224,7 @@ def update_allocation(db, allocation_id, allocated_qty, allocated_length_mm, not
 
 def delete_allocation(db, allocation_id, actor_id):
     """Delete an allocation. Only allowed while vendor PO is draft."""
-    alloc = db.get(POLineAllocation, allocation_id)
+    alloc = db.get(POLineAllocation, _to_uuid(allocation_id))
     if not alloc:
         raise HTTPException(404, 'Allocation not found')
 

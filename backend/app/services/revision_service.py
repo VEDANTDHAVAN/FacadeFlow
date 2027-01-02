@@ -164,7 +164,7 @@ def approve_po_revision(db, revision_id: str, actor_id) -> PORevision:
     required_role = 'sales_estimator' if revision.po_kind == 'client' else 'purchase'
     user = db.get(User, actor_id)
     user_roles = {r.code for r in user.roles} if user else set()
-    if required_role not in user_roles:
+    if 'admin' not in user_roles and required_role not in user_roles:
         raise HTTPException(403, f'{required_role.upper()} approval required')
 
     if revision.po_kind == 'client':
