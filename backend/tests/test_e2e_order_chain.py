@@ -165,6 +165,9 @@ def test_e2e_order_chain(client, db):
         ],
     }, headers=headers)
     assert r.status_code in (200, 201), r.text
+    delivery = r.json()
+    assert delivery['vendor_po_id'] == vendor_po_id
+    assert delivery['delivery_date'] == '2026-02-15'
 
     # 8. Forward trace: client line -> vendor line -> delivery
     r = client.get(f'/api/v1/trace/client-po-line/{client_line_id}', headers=headers)
@@ -193,7 +196,7 @@ def test_e2e_order_chain(client, db):
     revision = r.json()
     revision_id = revision['po_revision_id']
 
-    # 11. Approve revision (Sales role - admin has it)
+    # 11. Approve revision as admin
     r = client.post(f'/api/v1/po-revisions/{revision_id}/approve', headers=headers)
     assert r.status_code == 200, r.text
 

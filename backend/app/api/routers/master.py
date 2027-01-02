@@ -880,10 +880,10 @@ class DeliveryIn(BaseModel):
 class DeliveryOut(BaseModel):
     delivery_id: uuid.UUID
     delivery_ref: str
-    vendor_po_id: Optional[str] = None
-    vendor_id: Optional[str] = None
-    project_id: Optional[str] = None
-    delivery_date: Optional[str] = None
+    vendor_po_id: Optional[uuid.UUID] = None
+    vendor_id: Optional[uuid.UUID] = None
+    project_id: Optional[uuid.UUID] = None
+    delivery_date: Optional[date] = None
     status: str
     challan_ref: Optional[str] = None
     lr_vehicle_no: Optional[str] = None
