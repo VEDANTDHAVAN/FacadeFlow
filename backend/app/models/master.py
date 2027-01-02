@@ -1,4 +1,4 @@
-﻿import uuid
+import uuid
 from datetime import date, datetime
 from decimal import Decimal
 
@@ -80,6 +80,7 @@ class Profile(TimestampMixin, SoftDeleteMixin, Base):
     system_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey('systems.system_id'), nullable=False)
     weight_kg_per_m: Mapped[Decimal] = mapped_column(Numeric(10, 3), nullable=False)
     std_length_mm: Mapped[int] = mapped_column(Integer, nullable=False)
+    area_m2_per_m: Mapped[Decimal | None] = mapped_column(Numeric(10, 4), nullable=True)
     vendor_default_id: Mapped[uuid.UUID | None] = mapped_column(Uuid, ForeignKey('vendors.vendor_id'), nullable=True)
     notes: Mapped[str | None] = mapped_column(Text, nullable=True)
     system: Mapped['System'] = relationship('System')

@@ -1,4 +1,4 @@
-﻿import csv
+import csv
 import io
 import uuid
 from dataclasses import dataclass, field
@@ -304,6 +304,7 @@ def import_table(db: Session, table: str, rows: list[dict], *, dry_run: bool = F
                     report.errors.append(RowError(idx, 'system_name', 'required'))
                 weight = _decimal(row, 'weight_kg_per_m', idx, report.errors)
                 std_len = _int(row, 'std_length_mm', idx, report.errors)
+                area_m2 = _decimal(row, 'area_m2_per_m', idx, report.errors, required=False)
                 if not die_no or not system_code or weight is None or std_len is None:
                     continue
                 if die_no in seen_keys:
@@ -336,6 +337,7 @@ def import_table(db: Session, table: str, rows: list[dict], *, dry_run: bool = F
                 existing = db.scalar(select(Profile).where(Profile.die_no == die_no))
                 payload = dict(description=(row.get('description') or '').strip() or None,
                                system_id=system.system_id, weight_kg_per_m=weight, std_length_mm=std_len,
+                               area_m2_per_m=area_m2,
                                vendor_default_id=vendor_default.vendor_id if vendor_default else None,
                                notes=(row.get('notes') or '').strip() or None)
                 if existing:

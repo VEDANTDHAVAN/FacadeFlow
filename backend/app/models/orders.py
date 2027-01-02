@@ -1,4 +1,4 @@
-﻿import uuid
+import uuid
 from datetime import date, datetime
 from decimal import Decimal
 
@@ -28,6 +28,8 @@ class ClientPO(TimestampMixin, SoftDeleteMixin, Base):
     current_revision_no: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
     notes: Mapped[str | None] = mapped_column(Text, nullable=True)
     project = relationship('Project')
+    fabricator = relationship('Fabricator')
+    client_po_lines = relationship('ClientPOLine', backref='client_po', cascade='all, delete-orphan')
 
 
 class ClientPOLine(TimestampMixin, Base):
@@ -56,6 +58,7 @@ class ClientPOLine(TimestampMixin, Base):
     state_code: Mapped[str | None] = mapped_column(String(2), nullable=True)
     notes: Mapped[str | None] = mapped_column(Text, nullable=True)
     status: Mapped[str] = mapped_column(String(30), default='active', nullable=False)
+    finish = relationship('Finish')
 
 
 class VendorPO(TimestampMixin, SoftDeleteMixin, Base):
@@ -74,6 +77,8 @@ class VendorPO(TimestampMixin, SoftDeleteMixin, Base):
     current_revision_no: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
     notes: Mapped[str | None] = mapped_column(Text, nullable=True)
     project = relationship('Project')
+    vendor = relationship('Vendor')
+    vendor_po_lines = relationship('VendorPOLine', backref='vendor_po', cascade='all, delete-orphan')
 
 
 class VendorPOLine(TimestampMixin, Base):
@@ -104,6 +109,8 @@ class VendorPOLine(TimestampMixin, Base):
     parent_line_id: Mapped[uuid.UUID | None] = mapped_column(Uuid, ForeignKey('vendor_po_lines.vendor_po_line_id'), nullable=True)
     notes: Mapped[str | None] = mapped_column(Text, nullable=True)
     status: Mapped[str] = mapped_column(String(30), default='open', nullable=False)
+    finish = relationship('Finish')
+    parent_line = relationship('VendorPOLine', remote_side=[vendor_po_line_id])
 
 
 class BOMLine(TimestampMixin, Base):
@@ -143,6 +150,8 @@ class POLineAllocation(TimestampMixin, Base):
     allocated_qty: Mapped[Decimal] = mapped_column(Numeric(14, 4), nullable=False)
     allocated_length_mm: Mapped[Decimal | None] = mapped_column(Numeric(14, 4), nullable=True)
     note: Mapped[str | None] = mapped_column(Text, nullable=True)
+    vendor_po_line = relationship('VendorPOLine')
+    client_po_line = relationship('ClientPOLine')
 
 
 class PORevision(Base):

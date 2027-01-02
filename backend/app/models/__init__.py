@@ -1,4 +1,4 @@
-﻿from app.models.base import TimestampMixin, SoftDeleteMixin
+from app.models.base import TimestampMixin, SoftDeleteMixin
 from app.models.platform import Role, User, AuditLog, user_roles
 from app.models.master import (
     System, Finish, ServiceItem, Vendor, Profile, ProfileAllowedFinish,

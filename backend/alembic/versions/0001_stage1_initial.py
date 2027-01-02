@@ -1,4 +1,4 @@
-﻿"""Stage 1 initial schema
+"""Stage 1 initial schema
 
 Creates master data, order chain, platform (users/roles/audit), document and
 parser tables per docs/architecture/01-er-diagram.md. All FKs, unique

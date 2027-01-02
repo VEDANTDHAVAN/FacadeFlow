@@ -24,7 +24,7 @@ DATE_RE = re.compile(r'^\d{4}-\d{2}-\d{2}$')
 
 SCHEMA = {
     'profiles': ['die_no', 'description', 'system_name', 'weight_kg_per_m',
-                 'std_length_mm', 'allowed_finishes', 'vendor_default', 'notes'],
+                 'std_length_mm', 'area_m2_per_m', 'allowed_finishes', 'vendor_default', 'notes'],
     'gaskets': ['item_code', 'description', 'system_name', 'material', 'unit', 'std_length_m'],
     'thermal_breaks': ['item_code', 'description', 'system_name', 'material', 'width_mm',
                        'std_length_mm'],

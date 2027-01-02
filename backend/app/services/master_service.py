@@ -1,4 +1,4 @@
-﻿from datetime import date, datetime
+from datetime import date, datetime
 from decimal import Decimal
 from typing import Any
 import uuid
@@ -282,6 +282,7 @@ def _profile_to_dict(obj: Profile):
         'system_code': obj.system.system_code if obj.system else None,
         'weight_kg_per_m': obj.weight_kg_per_m,
         'std_length_mm': obj.std_length_mm,
+        'area_m2_per_m': obj.area_m2_per_m,
         'allowed_finish_codes': [f.finish_code for f in obj.allowed_finishes],
         'vendor_default_code': obj.vendor_default.vendor_code if obj.vendor_default else None,
         'notes': obj.notes,
@@ -307,6 +308,7 @@ def create_profile(db, data, actor_id):
     finishes = [_get_finish_by_code(db, c) for c in data.allowed_finish_codes]
     obj = Profile(die_no=data.die_no, description=data.description, system_id=system.system_id,
                   weight_kg_per_m=data.weight_kg_per_m, std_length_mm=data.std_length_mm,
+                  area_m2_per_m=data.area_m2_per_m,
                   vendor_default_id=vendor.vendor_id if vendor else None, notes=data.notes)
     obj.allowed_finishes = finishes
     db.add(obj)
@@ -331,6 +333,7 @@ def update_profile(db, profile_id, data, actor_id):
     obj.system_id = system.system_id
     obj.weight_kg_per_m = data.weight_kg_per_m
     obj.std_length_mm = data.std_length_mm
+    obj.area_m2_per_m = data.area_m2_per_m
     obj.vendor_default_id = vendor.vendor_id if vendor else None
     obj.notes = data.notes
     obj.allowed_finishes = finishes
@@ -653,6 +656,7 @@ def list_projects(db, q, status, page, page_size):
 
 
 def create_project(db, data, actor_id):
+<<<<<<< HEAD
     if not data.fabricator_name:
         raise HTTPException(400, 'fabricator_name is required for project numbering')
     project_ref = data.project_ref
@@ -667,6 +671,14 @@ def create_project(db, data, actor_id):
     if db.scalar(select(Project).where(Project.project_ref == project_ref)):
         raise HTTPException(409, 'project_ref already exists')
     fabricator = _get_fabricator_by_name(db, data.fabricator_name)
+=======
+    from app.services.numbering import NumberingService
+    numbering = NumberingService(db)
+    project_ref = data.project_ref or numbering.next_project_ref()
+    if db.scalar(select(Project).where(Project.project_ref == project_ref)):
+        raise HTTPException(409, 'project_ref already exists')
+    fabricator = _get_fabricator_by_name(db, data.fabricator_name) if data.fabricator_name else None
+>>>>>>> 97c5127 (feat: Stage 2 - order chain, traceability, allocations, revisions, deliveries)
     obj = Project(project_ref=project_ref, fabricator_id=fabricator.fabricator_id if fabricator else None,
                   name=data.name, status=data.status, start_date=data.start_date, notes=data.notes)
     db.add(obj)

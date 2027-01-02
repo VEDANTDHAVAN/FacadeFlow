@@ -1,1 +1,1 @@
-﻿from app.models.base import TimestampMixin, SoftDeleteMixin
+from app.models.base import TimestampMixin, SoftDeleteMixin

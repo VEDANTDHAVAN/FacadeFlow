@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import csv
 import io
 import uuid
@@ -42,17 +43,157 @@ def _commit(db: Session) -> None:
 def _project(db: Session, project_id: uuid.UUID) -> Project:
     obj = db.get(Project, project_id)
     if obj is None or obj.is_deleted:
+=======
+"""Order chain service: projects, client POs, client PO lines.
+
+Enforces:
+- Project numbering FO-YY-NNN (concurrency-safe via numbering service)
+- Client PO status transitions: draft -> confirmed -> in_progress -> completed/cancelled
+- Atomic import of client PO header + lines from CSV/XLSX
+"""
+
+from __future__ import annotations
+
+from datetime import date, datetime
+from decimal import Decimal, InvalidOperation
+import uuid
+from typing import Optional
+
+from fastapi import HTTPException
+from sqlalchemy import or_, select
+from sqlalchemy.orm import Session
+
+from app.models.master import Fabricator, Project
+from app.models.orders import ClientPO, ClientPOLine
+from app.models.platform import AuditLog
+from app.services.master_service import paginate, _get_fabricator_by_name, _get_finish_by_code
+from app.services.numbering import NumberingService
+
+
+class ClientPOStatusError(ValueError):
+    pass
+
+
+ALLOWED_TRANSITIONS = {
+    'draft': {'confirmed', 'cancelled'},
+    'confirmed': {'in_progress', 'cancelled'},
+    'in_progress': {'completed', 'cancelled'},
+    'completed': set(),
+    'cancelled': set(),
+}
+
+
+def _audit(db: Session, entity_type: str, entity_id, action: str, actor_id, before=None, after=None):
+    db.add(AuditLog(entity_type=entity_type, entity_id=str(entity_id), action=action,
+                    actor_user_id=actor_id, before_json=before, after_json=after))
+
+
+def _commit(db: Session):
+    try:
+        db.commit()
+    except Exception:
+        db.rollback()
+        raise
+
+
+# ------------------------------------------------------------------ #
+# Projects
+# ------------------------------------------------------------------ #
+def list_projects(db, q, status, page, page_size):
+    stmt = select(Project).where(Project.is_deleted == False)  # noqa: E712
+    if q:
+        like = f'%{q}%'
+        stmt = stmt.where(or_(Project.project_ref.ilike(like), Project.name.ilike(like)))
+    if status:
+        stmt = stmt.where(Project.status == status)
+    stmt = stmt.order_by(Project.project_ref)
+    return paginate(stmt, db, page, page_size)
+
+
+def create_project(db, data, actor_id):
+    numbering = NumberingService(db)
+    project_ref = data.project_ref or numbering.next_project_ref()
+
+    if db.scalar(select(Project).where(Project.project_ref == project_ref)):
+        raise HTTPException(409, 'project_ref already exists')
+
+    fabricator = _get_fabricator_by_name(db, data.fabricator_name) if data.fabricator_name else None
+    obj = Project(project_ref=project_ref, fabricator_id=fabricator.fabricator_id if fabricator else None,
+                  name=data.name, status=data.status, start_date=data.start_date, notes=data.notes)
+    db.add(obj)
+    db.flush()
+    _audit(db, 'projects', obj.project_id, 'create', actor_id, None, {
+        'project_ref': obj.project_ref, 'name': obj.name, 'status': obj.status
+    })
+    _commit(db)
+    db.refresh(obj)
+    return obj
+
+
+def get_project(db, project_id):
+    obj = db.get(Project, project_id)
+    if not obj or obj.is_deleted:
+>>>>>>> 97c5127 (feat: Stage 2 - order chain, traceability, allocations, revisions, deliveries)
         raise HTTPException(404, 'Project not found')
     return obj
 
 
+<<<<<<< HEAD
 def _client_po(db: Session, client_po_id: uuid.UUID) -> ClientPO:
     obj = db.get(ClientPO, client_po_id)
     if obj is None or obj.is_deleted:
+=======
+def update_project(db, project_id, data, actor_id):
+    obj = get_project(db, project_id)
+    before = {'project_ref': obj.project_ref, 'name': obj.name, 'status': obj.status}
+    if data.project_ref and data.project_ref != obj.project_ref:
+        if db.scalar(select(Project).where(Project.project_ref == data.project_ref)):
+            raise HTTPException(409, 'project_ref already exists')
+        obj.project_ref = data.project_ref
+    if data.name is not None:
+        obj.name = data.name
+    if data.status is not None:
+        obj.status = data.status
+    if data.start_date is not None:
+        obj.start_date = data.start_date
+    if data.notes is not None:
+        obj.notes = data.notes
+    _audit(db, 'projects', obj.project_id, 'update', actor_id, before, {
+        'project_ref': obj.project_ref, 'name': obj.name, 'status': obj.status
+    })
+    _commit(db)
+    db.refresh(obj)
+    return obj
+
+
+def soft_delete_project(db, project_id, actor_id):
+    from app.services.master_service import soft_delete_project as _sdp
+    return _sdp(db, project_id, actor_id)
+
+
+# ------------------------------------------------------------------ #
+# Client POs
+# ------------------------------------------------------------------ #
+def list_client_pos(db, q, status, page, page_size):
+    stmt = select(ClientPO).where(ClientPO.is_deleted == False)  # noqa: E712
+    if q:
+        like = f'%{q}%'
+        stmt = stmt.where(or_(ClientPO.po_no.ilike(like), ClientPO.internal_ref.ilike(like)))
+    if status:
+        stmt = stmt.where(ClientPO.status == status)
+    stmt = stmt.order_by(ClientPO.po_no)
+    return paginate(stmt, db, page, page_size)
+
+
+def get_client_po(db, client_po_id):
+    obj = db.get(ClientPO, _to_uuid(client_po_id))
+    if not obj or obj.is_deleted:
+>>>>>>> 97c5127 (feat: Stage 2 - order chain, traceability, allocations, revisions, deliveries)
         raise HTTPException(404, 'Client PO not found')
     return obj
 
 
+<<<<<<< HEAD
 def _vendor_po(db: Session, vendor_po_id: uuid.UUID) -> VendorPO:
     obj = db.get(VendorPO, vendor_po_id)
     if obj is None or obj.is_deleted:
@@ -2156,3 +2297,234 @@ def trace_export_rows(db: Session, client_po_id: uuid.UUID) -> list[list]:
                              str(client_line['delivered_qty']), vendor_line['vendor_po_no'],
                              vendor_line['item_code'], '', '', ''])
     return rows
+=======
+def _validate_client_po_transition(current: str, new: str):
+    allowed = ALLOWED_TRANSITIONS.get(current, set())
+    if new not in allowed:
+        raise ClientPOStatusError(
+            f'Cannot transition client PO from {current!r} to {new!r}. '
+            f'Allowed: {sorted(allowed)}'
+        )
+
+
+def create_client_po(db, data, actor_id):
+    """Create a client PO with header + lines.
+
+    data: dict with po_no, po_date, fabricator_name, project_ref, internal_ref,
+          status, notes, lines (list of line dicts)
+    """
+    fabricator = None
+    if data.get('fabricator_name'):
+        fabricator = _get_fabricator_by_name(db, data['fabricator_name'])
+
+    project = None
+    if data.get('project_ref'):
+        project = db.scalar(select(Project).where(Project.project_ref == data['project_ref']))
+        if not project:
+            raise HTTPException(400, f'Unknown project_ref: {data["project_ref"]}')
+
+    numbering = NumberingService(db)
+    internal_ref = data.get('internal_ref') or numbering.next_client_po_internal_id()
+
+    po_no = data.get('po_no')
+    if not po_no:
+        raise HTTPException(400, 'po_no is required')
+    if db.scalar(select(ClientPO).where(ClientPO.po_no == po_no)):
+        raise HTTPException(409, 'po_no already exists')
+
+    status = data.get('status') or 'draft'
+    po_date = data.get('po_date')
+    if isinstance(po_date, str):
+        try:
+            po_date = datetime.strptime(po_date, '%Y-%m-%d').date()
+        except ValueError:
+            raise HTTPException(400, f'Invalid po_date: {po_date}')
+
+    po = ClientPO(
+        po_no=po_no,
+        po_date=po_date,
+        fabricator_id=fabricator.fabricator_id if fabricator else None,
+        project_id=project.project_id if project else None,
+        internal_ref=internal_ref,
+        status=status,
+        current_revision_no=0,
+        notes=data.get('notes'),
+    )
+    db.add(po)
+    db.flush()
+
+    for idx, line in enumerate(data.get('lines', []), start=1):
+        _add_client_po_line(db, po.client_po_id, idx, line)
+
+    _audit(db, 'client_pos', po.client_po_id, 'create', actor_id, None, {
+        'po_no': po.po_no, 'status': po.status, 'line_count': len(data.get('lines', []))
+    })
+    _commit(db)
+    return po
+
+
+def _add_client_po_line(db, client_po_id, line_no, line):
+    item_code = line.get('item_code')
+    if not item_code:
+        raise HTTPException(400, f'Line {line_no}: item_code is required')
+
+    finish = None
+    if line.get('finish_code'):
+        finish = _get_finish_by_code(db, line['finish_code'])
+
+    qty = line.get('qty')
+    if qty is None or Decimal(str(qty)) <= 0:
+        raise HTTPException(400, f'Line {line_no}: qty must be > 0')
+
+    line_obj = ClientPOLine(
+        client_po_id=client_po_id,
+        line_no=line_no,
+        item_kind=line.get('item_kind') or 'profile',
+        item_code=item_code,
+        finish_id=finish.finish_id if finish else None,
+        qty=Decimal(str(qty)),
+        length_mm=Decimal(str(line['length_mm'])) if line.get('length_mm') else None,
+        uom=line.get('uom') or 'mm',
+        rate_inr=Decimal(str(line['rate_inr'])) if line.get('rate_inr') is not None else None,
+        gst_pct=Decimal(str(line.get('gst_pct', 18))),
+        state_code=line.get('state_code'),
+        notes=line.get('notes'),
+        status='active',
+    )
+    db.add(line_obj)
+
+
+def update_client_po_status(db, client_po_id, new_status, reason, actor_id):
+    """Transition client PO status with audit."""
+    po = get_client_po(db, client_po_id)
+    try:
+        _validate_client_po_transition(po.status, new_status)
+    except ClientPOStatusError as exc:
+        raise HTTPException(400, str(exc))
+
+    before = {'status': po.status, 'current_revision_no': po.current_revision_no}
+    po.status = new_status
+    if reason:
+        po.notes = (po.notes or '') + f'\n[status change {before["status"]} -> {new_status}: {reason}]'
+    _audit(db, 'client_pos', po.client_po_id, 'status_transition', actor_id, before,
+           {'status': po.status, 'reason': reason})
+    _commit(db)
+    db.refresh(po)
+    return po
+
+
+def import_client_pos(db, rows, actor_id, dry_run=False):
+    """Import client POs from CSV rows (grouped by po_no).
+
+    Each row: po_no, date, fabricator, project_ref, item_code, finish_code,
+              qty, length_mm, rate_inr, gst_pct
+    """
+    errors = []
+    created = 0
+    by_po = {}
+    for idx, row in enumerate(rows, start=2):
+        po_no = (row.get('po_no') or '').strip()
+        if not po_no:
+            errors.append({'row': idx, 'field': 'po_no', 'message': 'required'})
+            continue
+        by_po.setdefault(po_no, []).append((idx, row))
+
+    for po_no, line_rows in by_po.items():
+        first = line_rows[0][1]
+        try:
+            fabricator = _get_fabricator_by_name(db, first['fabricator'].strip()) if first.get('fabricator') else None
+            project = None
+            if first.get('project_ref'):
+                project = db.scalar(select(Project).where(Project.project_ref == first['project_ref'].strip()))
+                if not project:
+                    errors.append({'row': line_rows[0][0], 'field': 'project_ref',
+                                   'message': f'unknown project: {first["project_ref"]}'})
+                    continue
+
+            existing = db.scalar(select(ClientPO).where(ClientPO.po_no == po_no))
+            if existing:
+                continue  # skip existing
+
+            numbering = NumberingService(db)
+            internal_ref = numbering.next_client_po_internal_id()
+
+            po_date = None
+            if first.get('date'):
+                try:
+                    po_date = datetime.strptime(first['date'], '%Y-%m-%d').date()
+                except ValueError:
+                    errors.append({'row': line_rows[0][0], 'field': 'date',
+                                   'message': 'invalid date (YYYY-MM-DD)'})
+                    continue
+
+            po = ClientPO(
+                po_no=po_no,
+                po_date=po_date,
+                fabricator_id=fabricator.fabricator_id if fabricator else None,
+                project_id=project.project_id if project else None,
+                internal_ref=internal_ref,
+                status='draft',
+                current_revision_no=0,
+                notes=None,
+            )
+            db.add(po)
+            db.flush()
+
+            for line_idx, (row_idx, row) in enumerate(line_rows, start=1):
+                try:
+                    qty = _parse_decimal(row.get('qty'))
+                    if qty is None or qty <= 0:
+                        errors.append({'row': row_idx, 'field': 'qty', 'message': 'must be > 0'})
+                        continue
+                    length = _parse_decimal(row.get('length_mm'))
+                    rate = _parse_decimal(row.get('rate_inr'))
+                    gst = _parse_decimal(row.get('gst_pct')) or Decimal('18')
+                    finish = _get_finish_by_code(db, row.get('finish_code')) if row.get('finish_code') else None
+                    db.add(ClientPOLine(
+                        client_po_id=po.client_po_id,
+                        line_no=line_idx,
+                        item_kind='profile',
+                        item_code=row['item_code'].strip(),
+                        finish_id=finish.finish_id if finish else None,
+                        qty=qty,
+                        length_mm=length,
+                        uom='mm',
+                        rate_inr=rate,
+                        gst_pct=gst,
+                        status='active',
+                    ))
+                    created += 1
+                except Exception as exc:  # noqa: BLE001
+                    errors.append({'row': row_idx, 'field': 'item_code', 'message': str(exc)})
+
+            _audit(db, 'client_pos', po.client_po_id, 'import_create', actor_id, None, {
+                'po_no': po_no, 'line_count': len(line_rows)
+            })
+        except Exception as exc:  # noqa: BLE001
+            db.rollback()
+            errors.append({'row': line_rows[0][0], 'field': 'po_no', 'message': str(exc)})
+
+    if dry_run or errors:
+        db.rollback()
+    else:
+        _commit(db)
+
+    return {'created': created, 'errors': errors, 'dry_run': dry_run}
+
+
+def _parse_decimal(value):
+    if value is None or str(value).strip() == '':
+        return None
+    try:
+        return Decimal(str(value).strip())
+    except (InvalidOperation, ValueError):
+        return None
+
+
+def _to_uuid(value):
+    if value is None:
+        return None
+    if isinstance(value, uuid.UUID):
+        return value
+    return uuid.UUID(str(value))
+>>>>>>> 97c5127 (feat: Stage 2 - order chain, traceability, allocations, revisions, deliveries)

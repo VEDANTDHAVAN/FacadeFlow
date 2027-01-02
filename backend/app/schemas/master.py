@@ -1,4 +1,4 @@
-﻿from datetime import date
+from datetime import date
 from decimal import Decimal
 from typing import Optional
 import uuid
@@ -78,6 +78,7 @@ class ProfileIn(BaseModel):
     system_code: str
     weight_kg_per_m: Decimal
     std_length_mm: int
+    area_m2_per_m: Optional[Decimal] = None
     allowed_finish_codes: list[str] = Field(default_factory=list)
     vendor_default_code: Optional[str] = None
     notes: Optional[str] = None
@@ -90,6 +91,7 @@ class ProfileOut(BaseModel):
     system_code: str
     weight_kg_per_m: Decimal
     std_length_mm: int
+    area_m2_per_m: Optional[Decimal] = None
     allowed_finish_codes: list[str]
     vendor_default_code: Optional[str] = None
     notes: Optional[str] = None
@@ -157,8 +159,13 @@ class FabricatorOut(FabricatorIn):
 
 
 class ProjectIn(BaseModel):
+<<<<<<< HEAD
     project_ref: Optional[str] = None
     fabricator_name: str
+=======
+    project_ref: Optional[str] = None  # auto-generated FO-YY-NNN if not provided
+    fabricator_name: Optional[str] = None
+>>>>>>> 97c5127 (feat: Stage 2 - order chain, traceability, allocations, revisions, deliveries)
     name: str
     status: str = 'active'
     start_date: Optional[date] = None
@@ -169,3 +176,58 @@ class ProjectOut(ProjectIn):
     project_id: uuid.UUID
     class Config:
         from_attributes = True
+
+
+# ---- Client PO schemas ----
+
+class ClientPOLineIn(BaseModel):
+    line_no: int
+    item_kind: str = 'profile'
+    item_code: str
+    finish_code: Optional[str] = None
+    qty: Decimal
+    length_mm: Optional[Decimal] = None
+    uom: str = 'mm'
+    rate_inr: Optional[Decimal] = None
+    gst_pct: Optional[Decimal] = Decimal('18')
+    state_code: Optional[str] = None
+    notes: Optional[str] = None
+    status: str = 'active'
+
+
+class ClientPOLineOut(ClientPOLineIn):
+    client_po_line_id: uuid.UUID
+    client_po_id: uuid.UUID
+    class Config:
+        from_attributes = True
+
+
+class ClientPOIn(BaseModel):
+    po_no: str
+    po_date: Optional[date] = None
+    fabricator_name: Optional[str] = None
+    project_ref: Optional[str] = None
+    internal_ref: Optional[str] = None
+    status: str = 'draft'
+    notes: Optional[str] = None
+    lines: list[ClientPOLineIn] = Field(default_factory=list)
+
+
+class ClientPOOut(BaseModel):
+    client_po_id: uuid.UUID
+    po_no: str
+    po_date: Optional[date] = None
+    fabricator_name: Optional[str] = None
+    project_ref: Optional[str] = None
+    internal_ref: Optional[str] = None
+    status: str
+    current_revision_no: int
+    notes: Optional[str] = None
+    lines: list[ClientPOLineOut] = []
+    class Config:
+        from_attributes = True
+
+
+class ClientPOStatusTransition(BaseModel):
+    status: str
+    reason: Optional[str] = None

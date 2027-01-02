@@ -1,4 +1,4 @@
-﻿import uuid
+import uuid
 from datetime import datetime, date
 from sqlalchemy import String, Text, Boolean, DateTime, Date, ForeignKey, Integer, Numeric, UniqueConstraint, CheckConstraint, Index, JSON, Uuid
 from sqlalchemy.orm import Mapped, mapped_column, relationship

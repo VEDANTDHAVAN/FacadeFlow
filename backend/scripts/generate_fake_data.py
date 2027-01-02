@@ -176,6 +176,7 @@ def build_catalogue(rng):
                     'system_name': system,
                     'weight_kg_per_m': f'{rng.uniform(weight_lo, weight_hi):.2f}',
                     'std_length_mm': str(rng.choice([6000, 6500])),
+                    'area_m2_per_m': f'{width * depth / 1_000_000:.4f}',
                     'allowed_finishes': '|'.join(allowed),
                     'vendor_default': ext_vendor,
                     'notes': FAKE_NOTE,
